@@ -1,0 +1,9 @@
+# Magento sinh ra khi chạy — không commit
+pub/static/
+pub/media/
+var/
+generated/
+app/etc/env.php
+app/etc/config.php
+*.log
+.DS_Store

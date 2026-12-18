@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!-- Áp điều kiện kích thước lên product collection của layer + ẩn filter decimal native -->
+    <type name="Magento\Catalog\Model\Layer">
+        <plugin name="company_dimension_filter_apply"
+                type="Company\DimensionFilter\Plugin\LayerPlugin"/>
+    </type>
+
+    <!-- FilterList là nơi layered navigation lấy danh sách filter -->
+    <type name="Magento\Catalog\Model\Layer\FilterList">
+        <plugin name="company_dimension_filter_hide_decimal"
+                type="Company\DimensionFilter\Plugin\FilterListPlugin"/>
+    </type>
+</config>

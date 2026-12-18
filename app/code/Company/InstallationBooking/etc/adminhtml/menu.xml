@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Company_InstallationBooking::booking"
+             title="Installation Bookings"
+             translate="title"
+             module="Company_InstallationBooking"
+             sortOrder="90"
+             parent="Magento_Sales::sales"
+             action="installationbooking/booking/index"
+             resource="Company_InstallationBooking::booking"/>
+    </menu>
+</config>

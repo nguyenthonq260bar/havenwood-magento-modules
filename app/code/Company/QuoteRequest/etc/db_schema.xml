@@ -1,0 +1,305 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <!-- Yêu cầu báo giá (1 dòng / request) -->
+    <table name="company_quote_request" resource="default" engine="innodb"
+           comment="Quote Request">
+        <column name="request_id" xsi:type="int" identity="true" unsigned="true" nullable="false"/>
+        <column name="request_number" xsi:type="varchar" length="32" nullable="false"/>
+        <column name="store_id" xsi:type="smallint" unsigned="true" nullable="false" default="0"/>
+        <column name="customer_id" xsi:type="int" unsigned="true" nullable="true"/>
+        <column name="is_guest" xsi:type="boolean" nullable="false" default="1"/>
+        <column name="customer_name" xsi:type="varchar" length="255" nullable="false"/>
+        <column name="customer_email" xsi:type="varchar" length="255" nullable="false"/>
+        <column name="customer_phone" xsi:type="varchar" length="32" nullable="true"/>
+        <column name="status" xsi:type="varchar" length="24" nullable="false" default="new"/>
+        <column name="assigned_admin_user_id" xsi:type="int" unsigned="true" nullable="true"/>
+        <column name="current_quotation_id" xsi:type="int" unsigned="true" nullable="true"/>
+        <column name="access_token_hash" xsi:type="varchar" length="64" nullable="true"/>
+        <column name="access_token_expires_at" xsi:type="datetime" nullable="true"/>
+        <column name="customer_note" xsi:type="text" nullable="true"/>
+        <column name="order_id" xsi:type="int" unsigned="true" nullable="true"/>
+        <column name="order_increment_id" xsi:type="varchar" length="32" nullable="true"/>
+        <column name="created_at" xsi:type="timestamp" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP"/>
+        <column name="updated_at" xsi:type="timestamp" on_update="true" nullable="false"
+                default="CURRENT_TIMESTAMP"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="request_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="COMPANY_QUOTE_REQUEST_NUMBER">
+            <column name="request_number"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="COMPANY_QUOTE_REQUEST_TOKEN">
+            <column name="access_token_hash"/>
+        </constraint>
+        <index referenceId="COMPANY_QUOTE_REQUEST_STATUS" indexType="btree">
+            <column name="status"/>
+        </index>
+        <index referenceId="COMPANY_QUOTE_REQUEST_EMAIL" indexType="btree">
+            <column name="customer_email"/>
+        </index>
+        <index referenceId="COMPANY_QUOTE_REQUEST_ASSIGNED" indexType="btree">
+            <column name="assigned_admin_user_id"/>
+        </index>
+        <index referenceId="COMPANY_QUOTE_REQUEST_CREATED" indexType="btree">
+            <column name="created_at"/>
+        </index>
+        <constraint xsi:type="unique" referenceId="COMPANY_QUOTE_REQUEST_ORDER">
+            <column name="order_id"/>
+        </constraint>
+    </table>
+
+    <!-- Item trong yêu cầu: catalog product hoặc sản phẩm tự mô tả -->
+    <table name="company_quote_request_item" resource="default" engine="innodb"
+           comment="Quote Request Item">
+        <column name="item_id" xsi:type="int" identity="true" unsigned="true" nullable="false"/>
+        <column name="request_id" xsi:type="int" unsigned="true" nullable="false"/>
+        <column name="product_id" xsi:type="int" unsigned="true" nullable="true"/>
+        <column name="product_sku" xsi:type="varchar" length="64" nullable="true"/>
+        <column name="product_name" xsi:type="varchar" length="255" nullable="false"/>
+        <column name="is_custom" xsi:type="boolean" nullable="false" default="0"/>
+        <column name="description" xsi:type="text" nullable="true"/>
+        <column name="width" xsi:type="decimal" scale="4" precision="12" nullable="true"/>
+        <column name="height" xsi:type="decimal" scale="4" precision="12" nullable="true"/>
+        <column name="depth" xsi:type="decimal" scale="4" precision="12" nullable="true"/>
+        <column name="dimension_unit" xsi:type="varchar" length="8" nullable="false" default="cm"/>
+        <column name="material" xsi:type="varchar" length="128" nullable="true"/>
+        <column name="color" xsi:type="varchar" length="128" nullable="true"/>
+        <column name="qty" xsi:type="decimal" scale="4" precision="12" nullable="false" default="1"/>
+        <column name="spec_revised" xsi:type="text" nullable="true"/>
+        <column name="created_at" xsi:type="timestamp" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="item_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="COMPANY_QUOTE_REQUEST_ITEM_REQUEST"
+                    table="company_quote_request_item" column="request_id"
+                    referenceTable="company_quote_request" referenceColumn="request_id"
+                    onDelete="CASCADE"/>
+        <index referenceId="COMPANY_QUOTE_REQUEST_ITEM_REQUEST_ID" indexType="btree">
+            <column name="request_id"/>
+        </index>
+    </table>
+
+    <!-- File đính kèm: lưu ngoài webroot, tải qua controller có phân quyền -->
+    <table name="company_quote_request_attachment" resource="default" engine="innodb"
+           comment="Quote Request Attachment">
+        <column name="attachment_id" xsi:type="int" identity="true" unsigned="true" nullable="false"/>
+        <column name="request_id" xsi:type="int" unsigned="true" nullable="false"/>
+        <column name="original_name" xsi:type="varchar" length="255" nullable="false"/>
+        <column name="stored_path" xsi:type="varchar" length="255" nullable="false"/>
+        <column name="mime_type" xsi:type="varchar" length="100" nullable="false"/>
+        <column name="size_bytes" xsi:type="int" unsigned="true" nullable="false" default="0"/>
+        <column name="sha256" xsi:type="varchar" length="64" nullable="true"/>
+        <column name="created_at" xsi:type="timestamp" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="attachment_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="COMPANY_QUOTE_ATTACHMENT_REQUEST"
+                    table="company_quote_request_attachment" column="request_id"
+                    referenceTable="company_quote_request" referenceColumn="request_id"
+                    onDelete="CASCADE"/>
+        <index referenceId="COMPANY_QUOTE_ATTACHMENT_REQUEST_ID" indexType="btree">
+            <column name="request_id"/>
+        </index>
+    </table>
+
+    <!-- Ghi chú nội bộ (không bao giờ hiển thị cho khách) -->
+    <table name="company_quote_request_note" resource="default" engine="innodb"
+           comment="Quote Request Internal Note">
+        <column name="note_id" xsi:type="int" identity="true" unsigned="true" nullable="false"/>
+        <column name="request_id" xsi:type="int" unsigned="true" nullable="false"/>
+        <column name="admin_user_id" xsi:type="int" unsigned="true" nullable="true"/>
+        <column name="admin_user_name" xsi:type="varchar" length="255" nullable="true"/>
+        <column name="note" xsi:type="text" nullable="false"/>
+        <column name="created_at" xsi:type="timestamp" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="note_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="COMPANY_QUOTE_NOTE_REQUEST"
+                    table="company_quote_request_note" column="request_id"
+                    referenceTable="company_quote_request" referenceColumn="request_id"
+                    onDelete="CASCADE"/>
+        <index referenceId="COMPANY_QUOTE_NOTE_REQUEST_ID" indexType="btree">
+            <column name="request_id"/>
+        </index>
+    </table>
+
+    <!-- Nhân viên phụ trách chính (1 dòng / request) -->
+    <table name="company_quote_request_assignment" resource="default" engine="innodb"
+           comment="Quote Request Assignment">
+        <column name="assignment_id" xsi:type="int" identity="true" unsigned="true" nullable="false"/>
+        <column name="request_id" xsi:type="int" unsigned="true" nullable="false"/>
+        <column name="admin_user_id" xsi:type="int" unsigned="true" nullable="false"/>
+        <column name="admin_user_name" xsi:type="varchar" length="255" nullable="true"/>
+        <column name="assigned_by_admin_user_id" xsi:type="int" unsigned="true" nullable="true"/>
+        <column name="created_at" xsi:type="timestamp" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP"/>
+        <column name="updated_at" xsi:type="timestamp" on_update="true" nullable="false"
+                default="CURRENT_TIMESTAMP"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="assignment_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="COMPANY_QUOTE_ASSIGNMENT_REQUEST">
+            <column name="request_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="COMPANY_QUOTE_ASSIGNMENT_REQUEST_FK"
+                    table="company_quote_request_assignment" column="request_id"
+                    referenceTable="company_quote_request" referenceColumn="request_id"
+                    onDelete="CASCADE"/>
+    </table>
+
+    <!-- Lịch sử chuyển trạng thái: request + quotation -->
+    <table name="company_quote_request_status_history" resource="default" engine="innodb"
+           comment="Quote Request Status History">
+        <column name="history_id" xsi:type="int" identity="true" unsigned="true" nullable="false"/>
+        <column name="request_id" xsi:type="int" unsigned="true" nullable="false"/>
+        <column name="entity_type" xsi:type="varchar" length="16" nullable="false" default="request"/>
+        <column name="quotation_id" xsi:type="int" unsigned="true" nullable="true"/>
+        <column name="from_status" xsi:type="varchar" length="24" nullable="true"/>
+        <column name="to_status" xsi:type="varchar" length="24" nullable="false"/>
+        <column name="actor_type" xsi:type="varchar" length="16" nullable="false" default="system"/>
+        <column name="actor_id" xsi:type="int" unsigned="true" nullable="true"/>
+        <column name="actor_name" xsi:type="varchar" length="255" nullable="true"/>
+        <column name="comment" xsi:type="text" nullable="true"/>
+        <column name="created_at" xsi:type="timestamp" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="history_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="COMPANY_QUOTE_HISTORY_REQUEST"
+                    table="company_quote_request_status_history" column="request_id"
+                    referenceTable="company_quote_request" referenceColumn="request_id"
+                    onDelete="CASCADE"/>
+        <index referenceId="COMPANY_QUOTE_HISTORY_REQUEST_ID" indexType="btree">
+            <column name="request_id"/>
+        </index>
+        <index referenceId="COMPANY_QUOTE_HISTORY_QUOTATION_ID" indexType="btree">
+            <column name="quotation_id"/>
+        </index>
+    </table>
+
+    <!-- Phiên bản báo giá (bất biến sau khi gửi) -->
+    <table name="company_quote_request_quotation" resource="default" engine="innodb"
+           comment="Quote Request Quotation">
+        <column name="quotation_id" xsi:type="int" identity="true" unsigned="true" nullable="false"/>
+        <column name="request_id" xsi:type="int" unsigned="true" nullable="false"/>
+        <column name="quotation_number" xsi:type="varchar" length="32" nullable="false"/>
+        <column name="version" xsi:type="int" unsigned="true" nullable="false" default="1"/>
+        <column name="status" xsi:type="varchar" length="16" nullable="false" default="draft"/>
+        <column name="currency" xsi:type="varchar" length="3" nullable="false" default="VND"/>
+        <column name="subtotal" xsi:type="decimal" scale="4" precision="20" nullable="false" default="0"/>
+        <column name="discount_amount" xsi:type="decimal" scale="4" precision="20" nullable="false" default="0"/>
+        <column name="tax_rate" xsi:type="decimal" scale="4" precision="7" nullable="false" default="0"/>
+        <column name="tax_amount" xsi:type="decimal" scale="4" precision="20" nullable="false" default="0"/>
+        <column name="shipping_fee" xsi:type="decimal" scale="4" precision="20" nullable="false" default="0"/>
+        <column name="installation_fee" xsi:type="decimal" scale="4" precision="20" nullable="false" default="0"/>
+        <column name="grand_total" xsi:type="decimal" scale="4" precision="20" nullable="false" default="0"/>
+        <column name="payment_terms" xsi:type="text" nullable="true"/>
+        <column name="warranty_terms" xsi:type="text" nullable="true"/>
+        <column name="included_services" xsi:type="text" nullable="true"/>
+        <column name="excluded_services" xsi:type="text" nullable="true"/>
+        <column name="valid_until" xsi:type="date" nullable="true"/>
+        <column name="is_current" xsi:type="boolean" nullable="false" default="0"/>
+        <column name="sent_at" xsi:type="datetime" nullable="true"/>
+        <column name="accepted_at" xsi:type="datetime" nullable="true"/>
+        <column name="rejected_at" xsi:type="datetime" nullable="true"/>
+        <column name="email_status" xsi:type="varchar" length="16" nullable="false" default="pending"/>
+        <column name="email_attempts" xsi:type="int" unsigned="true" nullable="false" default="0"/>
+        <column name="email_error" xsi:type="text" nullable="true"/>
+        <column name="email_sent_at" xsi:type="datetime" nullable="true"/>
+        <column name="created_by_admin_user_id" xsi:type="int" unsigned="true" nullable="true"/>
+        <column name="order_id" xsi:type="int" unsigned="true" nullable="true" comment="Converted Magento order"/>
+        <column name="order_increment_id" xsi:type="varchar" length="32" nullable="true"/>
+        <column name="converted_at" xsi:type="datetime" nullable="true"/>
+        <column name="created_at" xsi:type="timestamp" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP"/>
+        <column name="updated_at" xsi:type="timestamp" on_update="true" nullable="false"
+                default="CURRENT_TIMESTAMP"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="quotation_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="COMPANY_QUOTE_QUOTATION_NUMBER">
+            <column name="quotation_number"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="COMPANY_QUOTE_QUOTATION_VERSION">
+            <column name="request_id"/>
+            <column name="version"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="COMPANY_QUOTE_QUOTATION_REQUEST"
+                    table="company_quote_request_quotation" column="request_id"
+                    referenceTable="company_quote_request" referenceColumn="request_id"
+                    onDelete="CASCADE"/>
+        <index referenceId="COMPANY_QUOTE_QUOTATION_STATUS" indexType="btree">
+            <column name="status"/>
+        </index>
+        <index referenceId="COMPANY_QUOTE_QUOTATION_REQUEST_ID" indexType="btree">
+            <column name="request_id"/>
+        </index>
+        <index referenceId="COMPANY_QUOTE_QUOTATION_CURRENT" indexType="btree">
+            <column name="request_id"/>
+            <column name="is_current"/>
+        </index>
+        <constraint xsi:type="unique" referenceId="COMPANY_QUOTE_QUOTATION_ORDER">
+            <column name="order_id"/>
+        </constraint>
+    </table>
+
+    <!-- Chi tiết từng hạng mục trong báo giá -->
+    <table name="company_quote_request_quotation_item" resource="default" engine="innodb"
+           comment="Quote Request Quotation Item">
+        <column name="quotation_item_id" xsi:type="int" identity="true" unsigned="true" nullable="false"/>
+        <column name="quotation_id" xsi:type="int" unsigned="true" nullable="false"/>
+        <column name="request_item_id" xsi:type="int" unsigned="true" nullable="true"/>
+        <column name="name" xsi:type="varchar" length="255" nullable="false"/>
+        <column name="sku" xsi:type="varchar" length="64" nullable="true"/>
+        <column name="description" xsi:type="text" nullable="true"/>
+        <column name="qty" xsi:type="decimal" scale="4" precision="12" nullable="false" default="1"/>
+        <column name="unit_price" xsi:type="decimal" scale="4" precision="20" nullable="false" default="0"/>
+        <column name="discount_amount" xsi:type="decimal" scale="4" precision="20" nullable="false" default="0"/>
+        <column name="tax_rate" xsi:type="decimal" scale="4" precision="7" nullable="false" default="0"/>
+        <column name="tax_amount" xsi:type="decimal" scale="4" precision="20" nullable="false" default="0"/>
+        <column name="row_total" xsi:type="decimal" scale="4" precision="20" nullable="false" default="0"/>
+        <column name="sort_order" xsi:type="int" unsigned="true" nullable="false" default="0"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="quotation_item_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="COMPANY_QUOTE_QUOTATION_ITEM_QUOTATION"
+                    table="company_quote_request_quotation_item" column="quotation_id"
+                    referenceTable="company_quote_request_quotation" referenceColumn="quotation_id"
+                    onDelete="CASCADE"/>
+        <index referenceId="COMPANY_QUOTE_QUOTATION_ITEM_QUOTATION_ID" indexType="btree">
+            <column name="quotation_id"/>
+        </index>
+    </table>
+
+    <!-- Audit log: actor, action, old/new value -->
+    <table name="company_quote_request_audit_log" resource="default" engine="innodb"
+           comment="Quote Request Audit Log">
+        <column name="audit_id" xsi:type="int" identity="true" unsigned="true" nullable="false"/>
+        <column name="request_id" xsi:type="int" unsigned="true" nullable="true"/>
+        <column name="quotation_id" xsi:type="int" unsigned="true" nullable="true"/>
+        <column name="action" xsi:type="varchar" length="64" nullable="false"/>
+        <column name="actor_type" xsi:type="varchar" length="16" nullable="false" default="system"/>
+        <column name="actor_id" xsi:type="int" unsigned="true" nullable="true"/>
+        <column name="actor_name" xsi:type="varchar" length="255" nullable="true"/>
+        <column name="old_value" xsi:type="text" nullable="true"/>
+        <column name="new_value" xsi:type="text" nullable="true"/>
+        <column name="ip" xsi:type="varchar" length="45" nullable="true"/>
+        <column name="created_at" xsi:type="timestamp" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="audit_id"/>
+        </constraint>
+        <index referenceId="COMPANY_QUOTE_AUDIT_REQUEST_ID" indexType="btree">
+            <column name="request_id"/>
+        </index>
+        <index referenceId="COMPANY_QUOTE_AUDIT_ACTION" indexType="btree">
+            <column name="action"/>
+        </index>
+    </table>
+</schema>

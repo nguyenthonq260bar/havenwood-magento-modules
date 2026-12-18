@@ -1,0 +1,89 @@
+<?php
+/** @var \Company\PayOS\Block\Adminhtml\Transaction\View $block */
+/** @var \Company\PayOS\Model\Transaction|null $transaction */
+$transaction = $block->getTransaction();
+if ($transaction === null) {
+    return;
+}
+?>
+<div class="page-actions">
+    <a class="action-back" href="<?= $block->escapeUrl($block->getUrl('company_payos/transaction/index')) ?>">
+        <?= $block->escapeHtml(__('Back to Transactions')) ?>
+    </a>
+</div>
+<div class="admin__page-section">
+    <div class="admin__page-section-title">
+        <span class="title"><?= $block->escapeHtml(__('payOS Transaction')) ?></span>
+    </div>
+    <div class="admin__page-section-content">
+        <?php if ($block->isNeedsAttention()): ?>
+            <div class="message message-warning">
+                <div><?= $block->escapeHtml(__('This transaction needs manual reconciliation. Do not mark the order as paid without checking payOS.')) ?></div>
+            </div>
+        <?php endif; ?>
+        <table class="data-table admin__table-secondary">
+            <tbody>
+            <tr>
+                <th><?= $block->escapeHtml(__('Transaction ID')) ?></th>
+                <td><?= (int)$transaction->getId() ?></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Magento Order')) ?></th>
+                <td>
+                    <?php if ($block->getOrderUrl()): ?>
+                        <a href="<?= $block->escapeUrl($block->getOrderUrl()) ?>"><?= $block->escapeHtml((string)$transaction->getOrderIncrementId()) ?></a>
+                    <?php else: ?>
+                        <span class="message message-error"><?= $block->escapeHtml(__('Order id is missing (order deleted or never linked).')) ?></span>
+                    <?php endif; ?>
+                </td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Order ID')) ?></th>
+                <td><?= $transaction->getOrderId() !== null ? (int)$transaction->getOrderId() : '—' ?></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('payOS orderCode')) ?></th>
+                <td><?= (int)$transaction->getOrderCode() ?></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('payOS paymentLinkId')) ?></th>
+                <td><?= $block->escapeHtml((string)$transaction->getPaymentLinkId()) ?></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Amount')) ?></th>
+                <td><?= $block->escapeHtml(number_format((float)$transaction->getAmount(), 0, '.', ',')) ?> <?= $block->escapeHtml((string)$transaction->getCurrency()) ?></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('VND Rate')) ?></th>
+                <td><?= $transaction->getVndRate() !== null
+                    ? $block->escapeHtml(number_format((float)$transaction->getVndRate(), 8, '.', ','))
+                    : '—' ?></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Status')) ?></th>
+                <td><?= $block->escapeHtml((string)$transaction->getStatus()) ?></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Last Result')) ?></th>
+                <td><?= $block->escapeHtml((string)$transaction->getLastResult() ?: '—') ?></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Last Result At')) ?></th>
+                <td><?= $block->escapeHtml((string)$transaction->getLastResultAt() ?: '—') ?></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Attempt')) ?></th>
+                <td><?= (int)$transaction->getAttempt() ?></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Created At')) ?></th>
+                <td><?= $block->escapeHtml((string)$transaction->getCreatedAt()) ?></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Updated At')) ?></th>
+                <td><?= $block->escapeHtml((string)$transaction->getUpdatedAt()) ?></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

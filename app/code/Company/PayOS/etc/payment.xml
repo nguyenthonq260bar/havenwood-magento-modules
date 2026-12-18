@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+    Khai báo group cho phương thức payOS.
+
+    Bắt buộc: Magento\Payment\Helper\Data::getPaymentMethodList(true, true, true)
+    dùng group id + label để tạo optgroup cho filter "Payment Method" của
+    Sales > Transactions grid. Missing label => warning "Undefined array key label"
+    (bị escalate thành exception ở developer mode, làm order view 500).
+-->
+<payment xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Payment:etc/payment.xsd">
+    <groups>
+        <group id="payos_group">
+            <label>payOS</label>
+        </group>
+    </groups>
+    <methods>
+        <method name="payos">
+            <allow_multiple_address>0</allow_multiple_address>
+        </method>
+    </methods>
+</payment>

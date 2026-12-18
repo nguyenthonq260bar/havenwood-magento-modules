@@ -1,0 +1,18 @@
+.qr-admin .qr-admin-grid { display: flex; gap: 24px; align-items: flex-start; }
+.qr-admin .qr-admin-col { flex: 2 1 0; min-width: 0; }
+.qr-admin .qr-admin-side { flex: 1 1 340px; }
+.qr-admin .admin__fieldset-wrapper { margin-bottom: 24px; }
+.qr-admin .data-grid td, .qr-admin .data-grid th { vertical-align: top; }
+.qr-admin .qr-muted { color: #777; font-size: 12px; }
+.qr-admin .qr-mini { width: 90px; display: inline-block; }
+.qr-admin .qr-inline-form { display: flex; flex-direction: column; gap: 8px; }
+.qr-admin .qr-note-item { border-top: 1px solid #e3e3e3; padding: 8px 0; }
+.qr-admin .qr-revised { margin-bottom: 6px; }
+.qr-admin .qr-actions { margin-top: 12px; }
+.qr-admin details form > p { margin: 6px 0; }
+
+.qr-admin-print .page-header, .qr-admin-print .page-footer, .qr-admin-print .admin__menu { display: none !important; }
+.qr-admin-print .page-wrapper { margin: 0 !important; }
+@media print {
+    .qr-doc-actions { display: none !important; }
+}

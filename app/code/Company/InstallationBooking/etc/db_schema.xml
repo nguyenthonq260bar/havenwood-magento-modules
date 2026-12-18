@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <!-- Dữ liệu lịch tạm thời trong Checkout (1 dòng / quote) -->
+    <table name="company_installation_quote_data" resource="default" engine="innodb"
+           comment="Installation Booking Quote Data">
+        <column name="entity_id" xsi:type="int" identity="true" unsigned="true" nullable="false"/>
+        <column name="quote_id" xsi:type="int" unsigned="true" nullable="false"/>
+        <column name="installation_date" xsi:type="date" nullable="true"/>
+        <column name="time_slot" xsi:type="varchar" length="64" nullable="true"/>
+        <column name="contact_phone" xsi:type="varchar" length="32" nullable="true"/>
+        <column name="note" xsi:type="text" nullable="true"/>
+        <column name="created_at" xsi:type="timestamp" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP"/>
+        <column name="updated_at" xsi:type="timestamp" on_update="true" nullable="false"
+                default="CURRENT_TIMESTAMP"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="COMPANY_INSTALLATION_QUOTE_DATA_QUOTE_ID">
+            <column name="quote_id"/>
+        </constraint>
+    </table>
+
+    <!-- Lịch chính thức sau khi đặt hàng (1 dòng / order) -->
+    <table name="company_installation_booking" resource="default" engine="innodb"
+           comment="Installation Booking">
+        <column name="booking_id" xsi:type="int" identity="true" unsigned="true" nullable="false"/>
+        <column name="order_id" xsi:type="int" unsigned="true" nullable="false"/>
+        <column name="order_increment_id" xsi:type="varchar" length="32" nullable="true"/>
+        <column name="customer_id" xsi:type="int" unsigned="true" nullable="true"/>
+        <column name="customer_email" xsi:type="varchar" length="255" nullable="true"/>
+        <column name="customer_name" xsi:type="varchar" length="255" nullable="true"/>
+        <column name="installation_date" xsi:type="date" nullable="true"/>
+        <column name="time_slot" xsi:type="varchar" length="64" nullable="true"/>
+        <column name="installation_address" xsi:type="text" nullable="true"/>
+        <column name="contact_phone" xsi:type="varchar" length="32" nullable="true"/>
+        <column name="note" xsi:type="text" nullable="true"/>
+        <column name="admin_note" xsi:type="text" nullable="true"/>
+        <column name="status" xsi:type="varchar" length="16" nullable="false" default="pending"/>
+        <column name="created_at" xsi:type="timestamp" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP"/>
+        <column name="updated_at" xsi:type="timestamp" on_update="true" nullable="false"
+                default="CURRENT_TIMESTAMP"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="booking_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="COMPANY_INSTALLATION_BOOKING_ORDER_ID">
+            <column name="order_id"/>
+        </constraint>
+        <index referenceId="COMPANY_INSTALLATION_BOOKING_STATUS" indexType="btree">
+            <column name="status"/>
+        </index>
+        <index referenceId="COMPANY_INSTALLATION_BOOKING_DATE" indexType="btree">
+            <column name="installation_date"/>
+        </index>
+    </table>
+
+    <!-- Lịch sử thao tác trên lịch hẹn -->
+    <table name="company_installation_booking_history" resource="default" engine="innodb"
+           comment="Installation Booking History">
+        <column name="history_id" xsi:type="int" identity="true" unsigned="true" nullable="false"/>
+        <column name="booking_id" xsi:type="int" unsigned="true" nullable="false"/>
+        <column name="action" xsi:type="varchar" length="32" nullable="false"/>
+        <column name="old_value" xsi:type="text" nullable="true"/>
+        <column name="new_value" xsi:type="text" nullable="true"/>
+        <column name="reason" xsi:type="text" nullable="true"/>
+        <column name="admin_user_id" xsi:type="int" unsigned="true" nullable="true"/>
+        <column name="created_at" xsi:type="timestamp" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="history_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="COMPANY_INSTALLATION_HISTORY_BOOKING_ID"
+                    table="company_installation_booking" column="booking_id"
+                    referenceTable="company_installation_booking" referenceColumn="booking_id"
+                    onDelete="CASCADE"/>
+        <index referenceId="COMPANY_INSTALLATION_HISTORY_BOOKING_ID" indexType="btree">
+            <column name="booking_id"/>
+        </index>
+    </table>
+</schema>

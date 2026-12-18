@@ -1,0 +1,78 @@
+<?php
+/** @var \Company\HomeContent\Block\Footer $block */
+$year = date('Y');
+$subscribe = $block->getChildHtml('form.subscribe');
+$groups = $block->getLinkGroups();
+$social = $block->getSocialLinks();
+$socialLabels = [
+    'facebook' => 'Facebook',
+    'instagram' => 'Instagram',
+    'tiktok' => 'TikTok',
+    'youtube' => 'YouTube',
+    'zalo' => 'Zalo',
+    'x' => 'X (Twitter)',
+];
+?>
+<footer class="hw-footer">
+    <div class="hw-footer__main">
+        <div class="hw-footer__brand">
+            <p class="hw-footer__word"><?= $block->escapeHtml(__('Havenwood')) ?></p>
+            <p class="hw-footer__note">
+                <?= $block->escapeHtml(__('Furniture for the way you live: living room, bedroom, dining room, office and outdoor pieces, delivered and installed across Vietnam.')) ?>
+            </p>
+
+            <?php if ($subscribe): ?>
+                <div class="hw-footer__subscribe">
+                    <p class="hw-footer__label"><?= $block->escapeHtml(__('New collections and delivery updates')) ?></p>
+                    <?= $subscribe ?>
+                </div>
+            <?php endif; ?>
+        </div>
+
+        <nav class="hw-footer__cols" aria-label="<?= $block->escapeHtmlAttr(__('Footer')) ?>">
+            <?php foreach ($groups as $group): ?>
+                <div class="hw-footer__col">
+                    <h2 class="hw-footer__col-title"><?= $block->escapeHtml($group['title']) ?></h2>
+                    <ul class="hw-footer__list">
+                        <?php foreach ($group['links'] as $link): ?>
+                            <li>
+                                <a href="<?= $block->escapeUrl($link['url']) ?>"><?= $block->escapeHtml($link['label']) ?></a>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endforeach; ?>
+
+            <?php if ($social): ?>
+                <div class="hw-footer__col">
+                    <h2 class="hw-footer__col-title"><?= $block->escapeHtml(__('Follow Us')) ?></h2>
+                    <ul class="hw-footer__list hw-footer__social">
+                        <?php foreach ($social as $network => $url): ?>
+                            <li>
+                                <a href="<?= $block->escapeUrl($url) ?>" target="_blank" rel="noopener noreferrer">
+                                    <?= $block->escapeHtml($socialLabels[$network] ?? ucfirst($network)) ?>
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
+        </nav>
+    </div>
+
+    <div class="hw-footer__bar">
+        <div class="hw-footer__bar-inner">
+            <p class="hw-footer__copy">
+                &copy; <?= $block->escapeHtml($year) ?> <?= $block->escapeHtml($block->getStoreCopyright()) ?>
+            </p>
+            <div class="hw-footer__legal">
+                <a href="<?= $block->escapeUrl($block->getUrl('privacy-policy-cookie-restriction-mode')) ?>">
+                    <?= $block->escapeHtml(__('Privacy')) ?>
+                </a>
+                <a href="<?= $block->escapeUrl($block->getUrl('terms-conditions')) ?>">
+                    <?= $block->escapeHtml(__('Terms')) ?>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>

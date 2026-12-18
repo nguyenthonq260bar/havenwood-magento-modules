@@ -1,0 +1,20 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+?>
+<details class="hw-search">
+    <summary class="hw-search__toggle" aria-label="<?= $block->escapeHtmlAttr(__('Search')) ?>">
+        <span class="hw-search__icon" aria-hidden="true"></span>
+    </summary>
+    <form class="hw-search__form" action="<?= $block->escapeUrl($block->getUrl('catalogsearch/result')) ?>" method="get">
+        <label class="hw-visually-hidden" for="hw-search-input"><?= $block->escapeHtml(__('Search the store')) ?></label>
+        <input id="hw-search-input"
+               type="search"
+               name="q"
+               class="input-text"
+               placeholder="<?= $block->escapeHtmlAttr(__('Search the store')) ?>"
+               autocomplete="off"/>
+        <button type="submit" class="hw-search__submit" aria-label="<?= $block->escapeHtmlAttr(__('Search')) ?>">
+            <span aria-hidden="true"></span>
+        </button>
+    </form>
+</details>

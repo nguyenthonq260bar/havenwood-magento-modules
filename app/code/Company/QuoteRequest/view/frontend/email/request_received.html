@@ -1,0 +1,8 @@
+<!--@subject Quote request {{var data.request_number}} received @-->
+{{template config_path="design/email/header_template"}}
+<p>Dear {{var data.customer_name}},</p>
+<p>Thank you for your quote request <strong>{{var data.request_number}}</strong>. Our team will review it and contact you shortly.</p>
+<p>You can follow your request, view quotations and accept or reject them through your private link:</p>
+<p><a href="{{var data.access_url}}">{{var data.access_url}}</a></p>
+<p>If you did not submit this request, please ignore this email.</p>
+{{template config_path="design/email/footer_template"}}

@@ -1,0 +1,172 @@
+<?php
+/**
+ * Admin quotation detail.
+ *
+ * @var \Company\QuoteRequest\Block\Adminhtml\Quotation\View $block
+ */
+$quotation = $block->getQuotation();
+$request = $block->getQuoteRequest();
+if (!$quotation || !$request) {
+    return;
+}
+$formKey = $block->getFormKey();
+?>
+<div class="qr-admin">
+    <div class="admin__fieldset-wrapper">
+        <div class="admin__fieldset-wrapper-title">
+            <strong class="title">
+                <?= $block->escapeHtml((string)$quotation->getData('quotation_number')) ?>
+                (<?= $block->escapeHtml(__('version %1', (int)$quotation->getData('version'))) ?>)
+                — <?= $block->escapeHtml($quotation->getStatusLabel()) ?>
+            </strong>
+        </div>
+        <table class="data-grid">
+            <tbody>
+                <tr><th><?= $block->escapeHtml(__('Request')) ?></th>
+                    <td><a href="<?= $block->escapeUrl($block->getUrl('quoterequest/request/view', ['request_id' => (int)$request->getId()])) ?>"><?= $block->escapeHtml((string)$request->getData('request_number')) ?></a></td></tr>
+                <tr><th><?= $block->escapeHtml(__('Customer')) ?></th><td><?= $block->escapeHtml((string)$request->getData('customer_name')) ?> &lt;<?= $block->escapeHtml((string)$request->getData('customer_email')) ?>&gt;</td></tr>
+                <tr><th><?= $block->escapeHtml(__('Valid until')) ?></th><td><?= $block->escapeHtml((string)$quotation->getData('valid_until')) ?></td></tr>
+                <tr><th><?= $block->escapeHtml(__('Sent at')) ?></th><td><?= $block->escapeHtml((string)$quotation->getData('sent_at')) ?></td></tr>
+                <tr><th><?= $block->escapeHtml(__('Accepted at')) ?></th><td><?= $block->escapeHtml((string)$quotation->getData('accepted_at')) ?></td></tr>
+                <tr><th><?= $block->escapeHtml(__('Email status')) ?></th>
+                    <td><?= $block->escapeHtml($block->getEmailStatusLabel()) ?>
+                        (<?= $block->escapeHtml(__('attempts: %1', (int)$quotation->getData('email_attempts'))) ?>)
+                        <?php if ((string)$quotation->getData('email_error') !== ''): ?>
+                            <div class="qr-muted"><?= $block->escapeHtml((string)$quotation->getData('email_error')) ?></div>
+                        <?php endif; ?>
+                    </td></tr>
+            </tbody>
+        </table>
+
+        <table class="data-grid">
+            <thead>
+                <tr>
+                    <th><?= $block->escapeHtml(__('Item')) ?></th>
+                    <th><?= $block->escapeHtml(__('Qty')) ?></th>
+                    <th><?= $block->escapeHtml(__('Unit price')) ?></th>
+                    <th><?= $block->escapeHtml(__('Discount')) ?></th>
+                    <th><?= $block->escapeHtml(__('Tax')) ?></th>
+                    <th><?= $block->escapeHtml(__('Row total')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($block->getItems() as $line): ?>
+                <tr>
+                    <td><?= $block->escapeHtml((string)$line->getData('name')) ?>
+                        <?php if ((string)$line->getData('description') !== ''): ?>
+                            <div class="qr-muted"><?= $block->escapeHtml((string)$line->getData('description')) ?></div>
+                        <?php endif; ?>
+                    </td>
+                    <td><?= (float)$line->getData('qty') ?></td>
+                    <td><?= $block->escapeHtml($block->formatMoney($line->getData('unit_price'))) ?></td>
+                    <td><?= $block->escapeHtml($block->formatMoney($line->getData('discount_amount'))) ?></td>
+                    <td><?= $block->escapeHtml($block->formatMoney($line->getData('tax_amount'))) ?>
+                        (<?= (float)$line->getData('tax_rate') ?>%)</td>
+                    <td><?= $block->escapeHtml($block->formatMoney($line->getData('row_total'))) ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+            <tfoot>
+                <tr><th colspan="5"><?= $block->escapeHtml(__('Subtotal')) ?></th><td><?= $block->escapeHtml($block->formatMoney($quotation->getData('subtotal'))) ?></td></tr>
+                <tr><th colspan="5"><?= $block->escapeHtml(__('Discount')) ?></th><td>-<?= $block->escapeHtml($block->formatMoney($quotation->getData('discount_amount'))) ?></td></tr>
+                <tr><th colspan="5"><?= $block->escapeHtml(__('Tax')) ?></th><td><?= $block->escapeHtml($block->formatMoney($quotation->getData('tax_amount'))) ?></td></tr>
+                <tr><th colspan="5"><?= $block->escapeHtml(__('Shipping')) ?></th><td><?= $block->escapeHtml($block->formatMoney($quotation->getData('shipping_fee'))) ?></td></tr>
+                <tr><th colspan="5"><?= $block->escapeHtml(__('Installation')) ?></th><td><?= $block->escapeHtml($block->formatMoney($quotation->getData('installation_fee'))) ?></td></tr>
+                <tr><th colspan="5"><strong><?= $block->escapeHtml(__('Grand total')) ?></strong></th>
+                    <td><strong><?= $block->escapeHtml($block->formatMoney($quotation->getData('grand_total'))) ?></strong></td></tr>
+            </tfoot>
+        </table>
+
+        <div class="admin__fieldset-wrapper">
+            <div class="admin__fieldset-wrapper-title">
+                <strong class="title"><?= $block->escapeHtml(__('Magento order')) ?></strong>
+            </div>
+            <?php if ((string)$quotation->getData('order_id') !== ''): ?>
+                <p>
+                    <?= $block->escapeHtml(__('Converted to order')) ?>
+                    <a href="<?= $block->escapeUrl($block->getUrl('sales/order/view', ['order_id' => (int)$quotation->getData('order_id')])) ?>">
+                        <strong><?= $block->escapeHtml((string)$quotation->getData('order_increment_id')) ?></strong>
+                    </a>
+                    <?php if ((string)$quotation->getData('converted_at') !== ''): ?>
+                        <span class="qr-muted">(<?= $block->escapeHtml((string)$quotation->getData('converted_at')) ?>)</span>
+                    <?php endif; ?>
+                </p>
+            <?php elseif ((string)$quotation->getData('status') === \Company\QuoteRequest\Model\Quotation::STATUS_ACCEPTED): ?>
+                <p>
+                    <a class="action-primary"
+                       href="<?= $block->escapeUrl($block->getUrl('quoterequest/quotation/convert', ['quotation_id' => (int)$quotation->getId()])) ?>">
+                        <?= $block->escapeHtml(__('Convert to Order')) ?>
+                    </a>
+                </p>
+            <?php else: ?>
+                <p class="qr-muted"><?= $block->escapeHtml(__('Only an accepted quotation can be converted to an order.')) ?></p>
+            <?php endif; ?>
+
+            <?php if ($block->isPayosOrder()): ?>
+                <?php $payosTx = $block->getPayosTransaction(); ?>
+                <div style="margin-top:1.5rem;">
+                    <strong class="title"><?= $block->escapeHtml(__('payOS payment')) ?></strong>
+                    <?php if ($payosTx !== null): ?>
+                        <p>
+                            <?= $block->escapeHtml(__('Status')) ?>:
+                            <strong><?= $block->escapeHtml((string)$payosTx->getStatus()) ?></strong>
+                            — <?= $block->escapeHtml(__('Amount')) ?>:
+                            <?= $block->escapeHtml(number_format((float)$payosTx->getAmount(), 0, ',', '.')) ?>
+                            <?= $block->escapeHtml((string)$payosTx->getCurrency()) ?>
+                            <?php if ((string)$payosTx->getOrderCode() !== ''): ?>
+                                — orderCode: <?= (int)$payosTx->getOrderCode() ?>
+                            <?php endif; ?>
+                        </p>
+                        <?php if ((string)$payosTx->getLastResult() !== ''): ?>
+                            <p class="qr-muted"><?= $block->escapeHtml(__('Last result')) ?>: <?= $block->escapeHtml((string)$payosTx->getLastResult()) ?></p>
+                        <?php endif; ?>
+                        <?php if ((string)$payosTx->getCheckoutUrl() !== ''): ?>
+                            <p>
+                                <a href="<?= $block->escapeUrl((string)$payosTx->getCheckoutUrl()) ?>" target="_blank" rel="noopener">
+                                    <?= $block->escapeHtml(__('Open payOS payment link')) ?>
+                                </a>
+                            </p>
+                        <?php endif; ?>
+                    <?php else: ?>
+                        <p class="qr-muted"><?= $block->escapeHtml(__('No payOS payment link has been created yet.')) ?></p>
+                    <?php endif; ?>
+                    <form method="post" action="<?= $block->escapeUrl($block->getPayLinkUrl()) ?>">
+                        <input type="hidden" name="form_key" value="<?= $block->escapeHtmlAttr($formKey) ?>"/>
+                        <button type="submit" class="action-secondary">
+                            <?= $block->escapeHtml(__('Create / resend payOS payment link')) ?>
+                        </button>
+                    </form>
+                </div>
+            <?php endif; ?>
+        </div>
+
+        <div class="page-actions">
+            <?php if ($block->canEdit()): ?>
+                <a class="action-secondary"
+                   href="<?= $block->escapeUrl($block->getUrl('quoterequest/quotation/new', ['quotation_id' => (int)$quotation->getId()])) ?>">
+                    <?= $block->escapeHtml(__('Edit draft')) ?>
+                </a>
+            <?php endif; ?>
+            <?php if ($block->canSend()): ?>
+                <form method="post" action="<?= $block->escapeUrl($block->getUrl('quoterequest/quotation/send')) ?>" style="display:inline-block;">
+                    <input type="hidden" name="form_key" value="<?= $block->escapeHtmlAttr($formKey) ?>"/>
+                    <input type="hidden" name="quotation_id" value="<?= (int)$quotation->getId() ?>"/>
+                    <button type="submit" class="action-primary">
+                        <?= $block->escapeHtml(
+                            (string)$quotation->getData('email_status') === \Company\QuoteRequest\Model\Quotation::EMAIL_FAILED
+                                ? __('Retry sending email')
+                                : __('Send quotation')
+                        ) ?>
+                    </button>
+                </form>
+            <?php endif; ?>
+            <a class="action-secondary" target="_blank" href="<?= $block->escapeUrl($block->getPrintUrl()) ?>">
+                <?= $block->escapeHtml(__('Print / Save as PDF')) ?>
+            </a>
+            <a class="action-secondary"
+               href="<?= $block->escapeUrl($block->getUrl('quoterequest/request/view', ['request_id' => (int)$request->getId()])) ?>">
+                <?= $block->escapeHtml(__('Back to request')) ?>
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,59 @@
+<?php
+/**
+ * Customer order view: installation booking summary (read only).
+ *
+ * @var \Company\InstallationBooking\Block\Order\Booking $block
+ */
+$booking = $block->getBooking();
+?>
+<?php if ($booking): ?>
+<div class="block block-order-details-view">
+    <div class="block-title">
+        <strong><?= $block->escapeHtml(__('Installation Service')) ?></strong>
+    </div>
+    <div class="block-content">
+        <table class="data table" id="installation-booking-summary">
+            <caption class="table-caption"><?= $block->escapeHtml(__('Installation booking')) ?></caption>
+            <tbody>
+                <tr>
+                    <th scope="row"><?= $block->escapeHtml(__('Status')) ?></th>
+                    <td><?= $block->escapeHtml($block->getStatusLabel()) ?></td>
+                </tr>
+                <tr>
+                    <th scope="row"><?= $block->escapeHtml(__('Requested Date')) ?></th>
+                    <td>
+                        <?= $booking->getData('installation_date')
+                            ? $block->escapeHtml($block->formatDate($booking->getData('installation_date'), \IntlDateFormatter::MEDIUM))
+                            : $block->escapeHtml(__('To be confirmed')) ?>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><?= $block->escapeHtml(__('Time Slot')) ?></th>
+                    <td><?= $block->escapeHtml((string)$booking->getData('time_slot') ?: __('To be confirmed')) ?></td>
+                </tr>
+                <tr>
+                    <th scope="row"><?= $block->escapeHtml(__('Installation Address')) ?></th>
+                    <td><?= nl2br($block->escapeHtml((string)$booking->getData('installation_address'))) ?></td>
+                </tr>
+                <tr>
+                    <th scope="row"><?= $block->escapeHtml(__('Contact Phone')) ?></th>
+                    <td><?= $block->escapeHtml((string)$booking->getData('contact_phone')) ?></td>
+                </tr>
+                <?php if ($booking->getData('note')): ?>
+                <tr>
+                    <th scope="row"><?= $block->escapeHtml(__('Your Note')) ?></th>
+                    <td><?= nl2br($block->escapeHtml((string)$booking->getData('note'))) ?></td>
+                </tr>
+                <?php endif; ?>
+                <?php if ($booking->getData('admin_note')): ?>
+                <tr>
+                    <th scope="row"><?= $block->escapeHtml(__('Message from the store')) ?></th>
+                    <td><?= nl2br($block->escapeHtml((string)$booking->getData('admin_note'))) ?></td>
+                </tr>
+                <?php endif; ?>
+            </tbody>
+        </table>
+        <p class="note"><?= $block->escapeHtml(__('The date and time above is a request. We will contact you to confirm it.')) ?></p>
+    </div>
+</div>
+<?php endif; ?>

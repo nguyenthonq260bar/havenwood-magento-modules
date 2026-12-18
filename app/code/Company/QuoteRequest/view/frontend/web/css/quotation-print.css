@@ -1,0 +1,29 @@
+body.qr-print-page { background: #fff; }
+.qr-print-page .page-header,
+.qr-print-page .page-footer,
+.qr-print-page .nav-sections,
+.qr-print-page .breadcrumbs,
+.qr-print-page .columns .sidebar { display: none !important; }
+.qr-print-page .columns { display: block !important; }
+.qr-print-page .column.main { width: 100% !important; padding: 0 !important; }
+
+.qr-document { max-width: 900px; margin: 0 auto; font-size: 13px; color: #222; }
+.qr-doc-header { display: flex; justify-content: space-between; gap: 24px; border-bottom: 2px solid #222; padding-bottom: 12px; margin-bottom: 16px; }
+.qr-doc-header h1 { font-size: 20px; margin: 0 0 6px; }
+.qr-doc-meta { text-align: right; }
+.qr-doc-meta h2 { font-size: 18px; letter-spacing: 2px; margin: 0 0 6px; }
+.qr-doc-customer { margin-bottom: 16px; }
+.qr-doc-customer h3 { font-size: 13px; margin: 8px 0 2px; text-transform: uppercase; letter-spacing: 1px; }
+.qr-doc-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+.qr-doc-table th, .qr-doc-table td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; vertical-align: top; }
+.qr-doc-table thead th { background: #f2f2f2; }
+.qr-right { text-align: right !important; }
+.qr-doc-grand td { font-weight: 700; border-top: 2px solid #222; }
+.qr-doc-terms h3 { font-size: 13px; margin: 12px 0 2px; text-transform: uppercase; letter-spacing: 1px; }
+.qr-doc-footnote { margin-top: 16px; font-style: italic; }
+.qr-doc-actions { margin: 24px 0; display: flex; gap: 12px; }
+
+@media print {
+    .qr-doc-actions { display: none !important; }
+    body { margin: 0; }
+}

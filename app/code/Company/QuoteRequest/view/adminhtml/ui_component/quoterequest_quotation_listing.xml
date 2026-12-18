@@ -1,0 +1,130 @@
+<?xml version="1.0"?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">quoterequest_quotation_listing.quoterequest_quotation_listing_data_source</item>
+        </item>
+    </argument>
+    <settings>
+        <spinner>quoterequest_quotation_columns</spinner>
+        <deps>
+            <dep>quoterequest_quotation_listing.quoterequest_quotation_listing_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="quoterequest_quotation_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">quotation_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>Company_QuoteRequest::quotation_view</aclResource>
+        <dataProvider class="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider"
+                      name="quoterequest_quotation_listing_data_source">
+            <settings>
+                <requestFieldName>quotation_id</requestFieldName>
+                <primaryFieldName>quotation_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filters name="listing_filters">
+            <filterSelect name="status" provider="${ $.parentName}">
+                <settings>
+                    <options class="Company\QuoteRequest\Model\Source\QuotationStatus"/>
+                    <caption translate="true">All Statuses</caption>
+                    <label translate="true">Status</label>
+                    <dataScope>status</dataScope>
+                </settings>
+            </filterSelect>
+            <filterInput name="quotation_number" provider="${ $.parentName}">
+                <settings>
+                    <label translate="true">Quotation #</label>
+                    <dataScope>quotation_number</dataScope>
+                </settings>
+            </filterInput>
+            <filterInput name="request_number" provider="${ $.parentName}">
+                <settings>
+                    <label translate="true">Request #</label>
+                    <dataScope>request_number</dataScope>
+                </settings>
+            </filterInput>
+        </filters>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+    <columns name="quoterequest_quotation_columns">
+        <column name="quotation_number">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Quotation #</label>
+                <sorting>desc</sorting>
+            </settings>
+        </column>
+        <column name="request_number">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Request #</label>
+            </settings>
+        </column>
+        <column name="customer_name">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Customer</label>
+            </settings>
+        </column>
+        <column name="version">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Version</label>
+            </settings>
+        </column>
+        <column name="status" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Status</label>
+                <options class="Company\QuoteRequest\Model\Source\QuotationStatus"/>
+            </settings>
+        </column>
+        <column name="grand_total">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Grand Total</label>
+            </settings>
+        </column>
+        <column name="valid_until" class="Magento\Ui\Component\Listing\Columns\Date"
+                component="Magento_Ui/js/grid/columns/date">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Valid Until</label>
+            </settings>
+        </column>
+        <column name="sent_at" class="Magento\Ui\Component\Listing\Columns\Date"
+                component="Magento_Ui/js/grid/columns/date">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Sent At</label>
+            </settings>
+        </column>
+        <column name="email_status">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Email</label>
+            </settings>
+        </column>
+        <actionsColumn name="actions" class="Company\QuoteRequest\Ui\Component\Listing\Columns\QuotationActions">
+            <settings>
+                <indexField>quotation_id</indexField>
+                <label translate="true">Action</label>
+            </settings>
+        </actionsColumn>
+    </columns>
+</listing>

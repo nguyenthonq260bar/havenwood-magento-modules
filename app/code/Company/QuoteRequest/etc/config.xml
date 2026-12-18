@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <quote_request>
+            <general>
+                <enabled>1</enabled>
+                <quote_valid_days>15</quote_valid_days>
+                <access_token_days>30</access_token_days>
+                <max_attachments>5</max_attachments>
+                <max_attachment_size_mb>5</max_attachment_size_mb>
+                <allowed_extensions>jpg,jpeg,png,webp,pdf</allowed_extensions>
+                <payment_terms_default>50% deposit on confirmation, 50% on delivery.</payment_terms_default>
+                <warranty_default>12 months structural warranty.</warranty_default>
+            </general>
+            <order>
+                <custom_item_sku>QR-CUSTOM-LINE</custom_item_sku>
+                <installation_sku>QR-INSTALLATION</installation_sku>
+                <payment_method>checkmo</payment_method>
+                <payos_auto_link>1</payos_auto_link>
+                <shipping_method>quotedelivery_delivery</shipping_method>
+            </order>
+            <email>
+                <email_sender_identity>sales</email_sender_identity>
+                <email_template_request_received>quote_request_email_request_received</email_template_request_received>
+                <email_template_quotation_sent>quote_request_email_quotation_sent</email_template_quotation_sent>
+                <email_template_accepted>quote_request_email_accepted</email_template_accepted>
+                <email_template_rejected>quote_request_email_rejected</email_template_rejected>
+                <email_template_payment_link>quote_request_email_payment_link</email_template_payment_link>
+            </email>
+        </quote_request>
+        <carriers>
+            <quotedelivery>
+                <active>1</active>
+                <model>Company\QuoteRequest\Model\Carrier\QuoteDelivery</model>
+                <title>Quote Delivery</title>
+                <name>Quote Delivery</name>
+                <sort_order>100</sort_order>
+                <sallowspecific>0</sallowspecific>
+            </quotedelivery>
+        </carriers>
+    </default>
+</config>

@@ -1,0 +1,203 @@
+<?php
+/**
+ * Admin booking detail / edit page.
+ *
+ * @var \Company\InstallationBooking\Block\Adminhtml\Booking\View $block
+ */
+$booking = $block->getBooking();
+$status = (string)$booking->getData('status');
+$slots = $block->getTimeSlots();
+$currentSlot = (string)$booking->getData('time_slot');
+if ($currentSlot !== '' && !in_array($currentSlot, $slots, true)) {
+    $slots[] = $currentSlot;
+}
+?>
+<div class="admin__page-section">
+    <div class="admin__page-section-title">
+        <span class="title"><?= $block->escapeHtml(__('Booking #%1', $booking->getId())) ?></span>
+    </div>
+    <div class="admin__page-section-content">
+        <table class="admin__table-secondary">
+            <tr>
+                <th><?= $block->escapeHtml(__('Order')) ?></th>
+                <td><a href="<?= $block->escapeUrl($block->getOrderUrl()) ?>">#<?= $block->escapeHtml((string)$booking->getData('order_increment_id')) ?></a></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Customer')) ?></th>
+                <td><?= $block->escapeHtml((string)$booking->getData('customer_name')) ?>
+                    (<?= $block->escapeHtml((string)$booking->getData('customer_email')) ?>)</td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Status')) ?></th>
+                <td><strong><?= $block->escapeHtml($booking->getStatusLabel()) ?></strong></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Installation Address')) ?></th>
+                <td><?= nl2br($block->escapeHtml((string)$booking->getData('installation_address'))) ?></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Created')) ?></th>
+                <td><?= $block->escapeHtml((string)$booking->getData('created_at')) ?></td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div class="admin__page-section">
+    <div class="admin__page-section-title">
+        <span class="title"><?= $block->escapeHtml(__('Update Booking')) ?></span>
+    </div>
+    <div class="admin__page-section-content">
+        <form action="<?= $block->escapeUrl($block->getSaveUrl()) ?>" method="post" id="installation-booking-form">
+            <input type="hidden" name="form_key" value="<?= $block->escapeHtmlAttr($block->getFormKey()) ?>"/>
+            <input type="hidden" name="booking_id" value="<?= (int)$booking->getId() ?>"/>
+
+            <div class="admin__field">
+                <label class="admin__field-label" for="installation_date">
+                    <span><?= $block->escapeHtml(__('Installation Date')) ?></span>
+                </label>
+                <div class="admin__field-control">
+                    <input class="admin__control-text" type="date" id="installation_date"
+                           name="installation_date"
+                           value="<?= $block->escapeHtmlAttr((string)$booking->getData('installation_date')) ?>"/>
+                </div>
+            </div>
+
+            <div class="admin__field">
+                <label class="admin__field-label" for="time_slot">
+                    <span><?= $block->escapeHtml(__('Time Slot')) ?></span>
+                </label>
+                <div class="admin__field-control">
+                    <select class="admin__control-select" id="time_slot" name="time_slot">
+                        <option value=""><?= $block->escapeHtml(__('-- Please Select --')) ?></option>
+                        <?php foreach ($slots as $slot): ?>
+                            <option value="<?= $block->escapeHtmlAttr($slot) ?>"
+                                <?= $slot === $currentSlot ? 'selected="selected"' : '' ?>>
+                                <?= $block->escapeHtml($slot) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+            </div>
+
+            <div class="admin__field">
+                <label class="admin__field-label" for="contact_phone">
+                    <span><?= $block->escapeHtml(__('Contact Phone')) ?></span>
+                </label>
+                <div class="admin__field-control">
+                    <input class="admin__control-text" type="text" id="contact_phone" name="contact_phone"
+                           value="<?= $block->escapeHtmlAttr((string)$booking->getData('contact_phone')) ?>"/>
+                </div>
+            </div>
+
+            <div class="admin__field">
+                <label class="admin__field-label" for="note">
+                    <span><?= $block->escapeHtml(__('Customer Note')) ?></span>
+                </label>
+                <div class="admin__field-control">
+                    <textarea class="admin__control-textarea" id="note" name="note" rows="3"><?= $block->escapeHtml((string)$booking->getData('note')) ?></textarea>
+                </div>
+            </div>
+
+            <div class="admin__field">
+                <label class="admin__field-label" for="admin_note">
+                    <span><?= $block->escapeHtml(__('Message to Customer')) ?></span>
+                </label>
+                <div class="admin__field-control">
+                    <textarea class="admin__control-textarea" id="admin_note" name="admin_note" rows="3"><?= $block->escapeHtml((string)$booking->getData('admin_note')) ?></textarea>
+                </div>
+            </div>
+
+            <div class="admin__field">
+                <label class="admin__field-label" for="reason">
+                    <span><?= $block->escapeHtml(__('Change Reason')) ?></span>
+                </label>
+                <div class="admin__field-control">
+                    <input class="admin__control-text" type="text" id="reason" name="reason"/>
+                </div>
+            </div>
+
+            <button type="submit" class="action-primary">
+                <span><?= $block->escapeHtml(__('Save Booking')) ?></span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="admin__page-section">
+    <div class="admin__page-section-title">
+        <span class="title"><?= $block->escapeHtml(__('Status Actions')) ?></span>
+    </div>
+    <div class="admin__page-section-content">
+        <?php
+        $statusActions = [];
+        if ($block->canConfirm($status)) {
+            $statusActions['confirm'] = __('Confirm Booking');
+        }
+        if ($block->canComplete($status)) {
+            $statusActions['complete'] = __('Mark as Completed');
+        }
+        if ($block->canCancel($status)) {
+            $statusActions['cancel'] = __('Cancel Booking');
+        }
+        ?>
+        <?php foreach ($statusActions as $action => $label): ?>
+            <form action="<?= $block->escapeUrl($block->getStatusUrl()) ?>" method="post"
+                  style="display:inline-block;margin-right:8px">
+                <input type="hidden" name="form_key" value="<?= $block->escapeHtmlAttr($block->getFormKey()) ?>"/>
+                <input type="hidden" name="booking_id" value="<?= (int)$booking->getId() ?>"/>
+                <input type="hidden" name="action" value="<?= $block->escapeHtmlAttr($action) ?>"/>
+                <input type="hidden" name="reason" value=""/>
+                <button type="submit" class="action-secondary">
+                    <span><?= $block->escapeHtml($label) ?></span>
+                </button>
+            </form>
+        <?php endforeach; ?>
+        <?php if (!$statusActions): ?>
+            <p><?= $block->escapeHtml(__('No status action is available for this booking.')) ?></p>
+        <?php endif; ?>
+    </div>
+</div>
+
+<div class="admin__page-section">
+    <div class="admin__page-section-title">
+        <span class="title"><?= $block->escapeHtml(__('History')) ?></span>
+    </div>
+    <div class="admin__page-section-content">
+        <?php $history = $block->getHistory(); ?>
+        <?php if ($history): ?>
+            <table class="admin__table-primary">
+                <thead>
+                    <tr>
+                        <th><?= $block->escapeHtml(__('Date')) ?></th>
+                        <th><?= $block->escapeHtml(__('Action')) ?></th>
+                        <th><?= $block->escapeHtml(__('Old Value')) ?></th>
+                        <th><?= $block->escapeHtml(__('New Value')) ?></th>
+                        <th><?= $block->escapeHtml(__('Reason')) ?></th>
+                        <th><?= $block->escapeHtml(__('Admin User')) ?></th>
+                    </tr>
+                </thead>
+                <tbody>
+                <?php foreach ($history as $entry): ?>
+                    <tr>
+                        <td><?= $block->escapeHtml($entry['created_at']) ?></td>
+                        <td><?= $block->escapeHtml($entry['action']) ?></td>
+                        <td><?= $block->escapeHtml($entry['old_value']) ?></td>
+                        <td><?= $block->escapeHtml($entry['new_value']) ?></td>
+                        <td><?= $block->escapeHtml($entry['reason']) ?></td>
+                        <td><?= $block->escapeHtml($entry['admin_user_id']) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php else: ?>
+            <p><?= $block->escapeHtml(__('No history yet.')) ?></p>
+        <?php endif; ?>
+    </div>
+</div>
+
+<div class="page-actions">
+    <a class="action-secondary" href="<?= $block->escapeUrl($block->getBackUrl()) ?>">
+        <span><?= $block->escapeHtml(__('Back to Bookings')) ?></span>
+    </a>
+</div>

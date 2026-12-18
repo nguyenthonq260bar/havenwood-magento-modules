@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Company_QuoteRequest::quote"
+             title="Quote Management"
+             translate="title"
+             module="Company_QuoteRequest"
+             sortOrder="95"
+             resource="Company_QuoteRequest::quote"/>
+        <add id="Company_QuoteRequest::request_list"
+             title="Quote Requests"
+             translate="title"
+             module="Company_QuoteRequest"
+             sortOrder="10"
+             parent="Company_QuoteRequest::quote"
+             action="quoterequest/request/index"
+             resource="Company_QuoteRequest::request_view"/>
+        <add id="Company_QuoteRequest::quotation_list"
+             title="Quotations"
+             translate="title"
+             module="Company_QuoteRequest"
+             sortOrder="20"
+             parent="Company_QuoteRequest::quote"
+             action="quoterequest/quotation/index"
+             resource="Company_QuoteRequest::quotation_view"/>
+        <add id="Company_QuoteRequest::config"
+             title="Configuration"
+             translate="title"
+             module="Company_QuoteRequest"
+             sortOrder="30"
+             parent="Company_QuoteRequest::quote"
+             action="adminhtml/system_config/edit/section/quote_request"
+             resource="Company_QuoteRequest::config"/>
+    </menu>
+</config>

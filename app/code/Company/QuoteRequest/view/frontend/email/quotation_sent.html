@@ -1,0 +1,13 @@
+<!--@subject Your quotation {{var data.quotation_number}} ({{var data.store_name}}) @-->
+{{template config_path="design/email/header_template"}}
+<p>Dear {{var data.customer_name}},</p>
+<p>Please find below the quotation for your request <strong>{{var data.request_number}}</strong>.</p>
+<table cellpadding="6" cellspacing="0" border="0">
+    <tr><td>Quotation</td><td><strong>{{var data.quotation_number}}</strong> (version {{var data.quotation_version}})</td></tr>
+    <tr><td>Grand total</td><td><strong>{{var data.grand_total}}</strong></td></tr>
+    <tr><td>Valid until</td><td>{{var data.valid_until}}</td></tr>
+</table>
+<p>Payment terms: {{var data.payment_terms}}</p>
+<p>View the printable quotation and accept or reject it here:</p>
+<p><a href="{{var data.access_url}}">{{var data.access_url}}</a></p>
+{{template config_path="design/email/footer_template"}}

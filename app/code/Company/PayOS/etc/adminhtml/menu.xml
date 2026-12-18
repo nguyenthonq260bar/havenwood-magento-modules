@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Company_PayOS::transactions"
+             title="payOS Transactions"
+             translate="title"
+             module="Company_PayOS"
+             sortOrder="90"
+             parent="Magento_Sales::sales"
+             resource="Company_PayOS::transactions"
+             action="company_payos/transaction/index"/>
+    </menu>
+</config>

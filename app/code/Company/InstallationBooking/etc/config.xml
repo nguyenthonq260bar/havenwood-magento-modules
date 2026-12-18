@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <installation_booking>
+            <general>
+                <enabled>1</enabled>
+                <time_slots>08:00-10:00
+10:00-12:00
+13:00-15:00
+15:00-17:00</time_slots>
+                <min_advance_days>2</min_advance_days>
+                <working_days>1,2,3,4,5,6</working_days>
+                <holidays></holidays>
+                <install_option_sku>INSTALL</install_option_sku>
+                <require_install_option>0</require_install_option>
+                <email_template>installation_booking_email_booking_update</email_template>
+                <email_identity>sales</email_identity>
+            </general>
+        </installation_booking>
+    </default>
+</config>

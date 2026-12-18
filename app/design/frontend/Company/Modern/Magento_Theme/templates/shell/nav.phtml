@@ -1,0 +1,65 @@
+<?php
+/**
+ * Mega menu (1 tầng panel, 4 cột) + mobile accordion.
+ *
+ * @var \Company\HomeContent\Block\Nav $block
+ */
+$tree = $block->getNavTree();
+$panelId = 'hw-nav-panel';
+?>
+<div class="hw-nav">
+    <input type="checkbox"
+           id="hw-nav-toggle"
+           class="hw-nav__toggle"
+           aria-controls="<?= $block->escapeHtmlAttr($panelId) ?>"/>
+
+    <label class="hw-nav__trigger" for="hw-nav-toggle">
+        <span><?= $block->escapeHtml(__('Shop')) ?></span>
+        <span class="hw-nav__chev" aria-hidden="true"></span>
+    </label>
+
+    <ul class="hw-nav__list">
+        <?php foreach ($tree as $group): ?>
+            <li class="hw-nav__item">
+                <a class="hw-nav__link" href="<?= $block->escapeUrl($group['url']) ?>">
+                    <?= $block->escapeHtml($group['name']) ?>
+                </a>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+
+    <div class="hw-nav__panel" id="<?= $block->escapeHtmlAttr($panelId) ?>">
+        <div class="hw-nav__cols">
+            <?php foreach ($tree as $group): ?>
+                <?php if (empty($group['children'])) {
+                    continue;
+                } ?>
+                <div class="hw-nav__col">
+                    <a class="hw-nav__col-title" href="<?= $block->escapeUrl($group['url']) ?>">
+                        <?= $block->escapeHtml($group['name']) ?>
+                    </a>
+                    <ul class="hw-nav__col-list">
+                        <?php foreach ($group['children'] as $child): ?>
+                            <li>
+                                <a href="<?= $block->escapeUrl($child['url']) ?>">
+                                    <?= $block->escapeHtml($child['name']) ?>
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endforeach; ?>
+
+            <div class="hw-nav__col hw-nav__promo">
+                <p class="hw-nav__promo-eyebrow"><?= $block->escapeHtml(__('Free delivery')) ?></p>
+                <p class="hw-nav__promo-title"><?= $block->escapeHtml(__('On orders over 5,000,000 ₫')) ?></p>
+                <p class="hw-nav__promo-text">
+                    <?= $block->escapeHtml(__('Delivered across Vietnam, with cash on delivery available.')) ?>
+                </p>
+                <a class="hw-nav__promo-link" href="<?= $block->escapeUrl($block->getUrl('shipping-delivery')) ?>">
+                    <?= $block->escapeHtml(__('Delivery details')) ?>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

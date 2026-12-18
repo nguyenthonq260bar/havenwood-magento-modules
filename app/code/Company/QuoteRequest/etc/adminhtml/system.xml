@@ -1,0 +1,131 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="company_quotes" translate="label" sortOrder="150">
+            <label>Quote Management</label>
+        </tab>
+        <section id="quote_request" translate="label" sortOrder="10"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Request a Quote</label>
+            <tab>company_quotes</tab>
+            <resource>Company_QuoteRequest::config</resource>
+            <group id="general" translate="label" sortOrder="10"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Request a Quote</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="quote_valid_days" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Quotation Validity (days)</label>
+                    <comment>Default validity used when creating a quotation.</comment>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="access_token_days" translate="label comment" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Guest Access Link Validity (days)</label>
+                    <comment>How long the secure guest link works.</comment>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="max_attachments" translate="label" type="text" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Max Attachments per Request</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="max_attachment_size_mb" translate="label" type="text" sortOrder="50"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Max Attachment Size (MB)</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="allowed_extensions" translate="label comment" type="text" sortOrder="60"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Allowed File Extensions</label>
+                    <comment>Comma separated, e.g. jpg,jpeg,png,webp,pdf</comment>
+                </field>
+                <field id="payment_terms_default" translate="label" type="textarea" sortOrder="70"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Default Payment Terms</label>
+                </field>
+                <field id="warranty_default" translate="label" type="textarea" sortOrder="80"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Default Warranty Terms</label>
+                </field>
+            </group>
+            <group id="order" translate="label" sortOrder="15"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Order Conversion</label>
+                <field id="custom_item_sku" translate="label comment" type="text" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Custom Line Placeholder SKU</label>
+                    <comment>Product used to carry custom (non-catalog) quotation lines, installation and tax lines. Create it manually. Leave empty to block conversion when such lines exist.</comment>
+                </field>
+                <field id="installation_sku" translate="label comment" type="text" sortOrder="15"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Installation Line SKU</label>
+                    <comment>Product used to carry the installation fee line (stock managed by admin, not by Magento inventory).</comment>
+                </field>
+                <field id="payment_method" translate="label" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Default Payment Method</label>
+                    <comment>Payment method code used when converting (e.g. checkmo).</comment>
+                </field>
+                <field id="payos_auto_link" translate="label comment" type="select" sortOrder="25"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>payOS: Create Link &amp; Email Automatically</label>
+                    <comment>After converting an accepted quotation to an order paid with payOS, create the payment link and email it to the customer.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="shipping_method" translate="label" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Default Shipping Method Code</label>
+                    <comment>Carrier method code used when converting. Default: quotedelivery_delivery (Quote Delivery, fee taken from the quotation).</comment>
+                </field>
+            </group>
+            <group id="email" translate="label" sortOrder="20"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Email</label>
+                <field id="email_sender_identity" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Email Sender Identity</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                </field>
+                <field id="email_template_request_received" translate="label" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Template: Request Received</label>
+                </field>
+                <field id="email_template_quotation_sent" translate="label" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Template: Quotation Sent</label>
+                </field>
+                <field id="email_template_accepted" translate="label" type="text" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Template: Quotation Accepted</label>
+                </field>
+                <field id="email_template_rejected" translate="label" type="text" sortOrder="50"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Template: Quotation Rejected</label>
+                </field>
+            </group>
+        </section>
+        <section id="carriers">
+            <group id="quotedelivery" translate="label comment" type="text" sortOrder="100"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Quote Delivery</label>
+                <comment>Shipping method used only for orders converted from an accepted quotation. It never appears in the regular checkout.</comment>
+                <field id="active" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="title" translate="label" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Title</label>
+                    <validate>required-entry</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

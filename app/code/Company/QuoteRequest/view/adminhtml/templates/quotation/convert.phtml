@@ -1,0 +1,133 @@
+<?php
+/**
+ * Convert accepted quotation to a Magento order.
+ *
+ * @var \Company\QuoteRequest\Block\Adminhtml\Quotation\Convert $block
+ */
+$quotation = $block->getQuotation();
+$request = $block->getQuoteRequest();
+if (!$quotation || !$request) {
+    return;
+}
+$address = $block->getDefaultAddress();
+?>
+<div class="qr-admin">
+    <div class="admin__fieldset-wrapper">
+        <div class="admin__fieldset-wrapper-title">
+            <strong class="title">
+                <?= $block->escapeHtml(__('Quotation')) ?>
+                <?= $block->escapeHtml((string)$quotation->getData('quotation_number')) ?>
+                (<?= $block->escapeHtml(__('version %1', (int)$quotation->getData('version'))) ?>)
+            </strong>
+        </div>
+        <table class="data-grid">
+            <thead>
+                <tr>
+                    <th><?= $block->escapeHtml(__('Item')) ?></th>
+                    <th><?= $block->escapeHtml(__('Qty')) ?></th>
+                    <th><?= $block->escapeHtml(__('Unit price')) ?></th>
+                    <th><?= $block->escapeHtml(__('Tax')) ?></th>
+                    <th><?= $block->escapeHtml(__('Row total')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($block->getItems() as $line): ?>
+                <tr>
+                    <td>
+                        <?= $block->escapeHtml((string)$line->getData('name')) ?>
+                        <?php if ((string)$line->getData('sku') === ''): ?>
+                            <div class="qr-muted"><?= $block->escapeHtml(__('custom line (uses placeholder product)')) ?></div>
+                        <?php endif; ?>
+                    </td>
+                    <td><?= (float)$line->getData('qty') ?></td>
+                    <td><?= $block->escapeHtml($block->formatMoney($line->getData('unit_price'))) ?></td>
+                    <td><?= $block->escapeHtml($block->formatMoney($line->getData('tax_amount'))) ?></td>
+                    <td><?= $block->escapeHtml($block->formatMoney($line->getData('row_total'))) ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+            <tfoot>
+                <tr><th colspan="4"><?= $block->escapeHtml(__('Subtotal')) ?></th><td><?= $block->escapeHtml($block->formatMoney($quotation->getData('subtotal'))) ?></td></tr>
+                <tr><th colspan="4"><?= $block->escapeHtml(__('Discount')) ?></th><td>-<?= $block->escapeHtml($block->formatMoney($quotation->getData('discount_amount'))) ?></td></tr>
+                <tr><th colspan="4"><?= $block->escapeHtml(__('Tax')) ?></th><td><?= $block->escapeHtml($block->formatMoney($quotation->getData('tax_amount'))) ?></td></tr>
+                <tr><th colspan="4"><?= $block->escapeHtml(__('Shipping')) ?></th><td><?= $block->escapeHtml($block->formatMoney($quotation->getData('shipping_fee'))) ?></td></tr>
+                <tr><th colspan="4"><?= $block->escapeHtml(__('Installation')) ?></th><td><?= $block->escapeHtml($block->formatMoney($quotation->getData('installation_fee'))) ?></td></tr>
+                <tr><th colspan="4"><strong><?= $block->escapeHtml(__('Grand total')) ?></strong></th>
+                    <td><strong><?= $block->escapeHtml($block->formatMoney($quotation->getData('grand_total'))) ?></strong></td></tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <form method="post" action="<?= $block->escapeUrl($block->getActionUrl()) ?>">
+        <input type="hidden" name="form_key" value="<?= $block->escapeHtmlAttr($block->getFormKey()) ?>"/>
+        <input type="hidden" name="quotation_id" value="<?= (int)$quotation->getId() ?>"/>
+
+        <div class="admin__fieldset-wrapper">
+            <div class="admin__fieldset-wrapper-title">
+                <strong class="title"><?= $block->escapeHtml(__('Shipping & billing address')) ?></strong>
+            </div>
+            <p>
+                <label><?= $block->escapeHtml(__('First name')) ?><br/>
+                    <input type="text" name="firstname" class="admin__control-text" required="required"
+                           value="<?= $block->escapeHtmlAttr($address['firstname']) ?>"/></label>
+                <label><?= $block->escapeHtml(__('Last name')) ?><br/>
+                    <input type="text" name="lastname" class="admin__control-text" required="required"
+                           value="<?= $block->escapeHtmlAttr($address['lastname']) ?>"/></label>
+                <label><?= $block->escapeHtml(__('Email')) ?><br/>
+                    <input type="email" name="email" class="admin__control-text" required="required"
+                           value="<?= $block->escapeHtmlAttr($address['email']) ?>"/></label>
+                <label><?= $block->escapeHtml(__('Phone')) ?><br/>
+                    <input type="text" name="telephone" class="admin__control-text" required="required"
+                           value="<?= $block->escapeHtmlAttr($address['telephone']) ?>"/></label>
+            </p>
+            <p>
+                <label><?= $block->escapeHtml(__('Street')) ?><br/>
+                    <input type="text" name="street" class="admin__control-text" required="required"
+                           value="<?= $block->escapeHtmlAttr($address['street']) ?>"/></label>
+                <label><?= $block->escapeHtml(__('City')) ?><br/>
+                    <input type="text" name="city" class="admin__control-text" required="required"
+                           value="<?= $block->escapeHtmlAttr($address['city']) ?>"/></label>
+                <label><?= $block->escapeHtml(__('Postcode')) ?><br/>
+                    <input type="text" name="postcode" class="admin__control-text" required="required"
+                           value="<?= $block->escapeHtmlAttr($address['postcode']) ?>"/></label>
+                <label><?= $block->escapeHtml(__('Country')) ?><br/>
+                    <input type="text" name="country_id" class="admin__control-text qr-mini" required="required"
+                           value="<?= $block->escapeHtmlAttr($address['country_id']) ?>"/></label>
+                <label><?= $block->escapeHtml(__('Region / State')) ?><br/>
+                    <input type="text" name="region" class="admin__control-text"
+                           value="<?= $block->escapeHtmlAttr($address['region']) ?>"/></label>
+            </p>
+        </div>
+
+        <div class="admin__fieldset-wrapper">
+            <div class="admin__fieldset-wrapper-title">
+                <strong class="title"><?= $block->escapeHtml(__('Payment & shipping method')) ?></strong>
+            </div>
+            <p>
+                <label><?= $block->escapeHtml(__('Payment method')) ?><br/>
+                    <select name="payment_method" class="admin__control-select">
+                        <?php foreach ($block->getPaymentMethods() as $method): ?>
+                            <option value="<?= $block->escapeHtmlAttr($method['value']) ?>"
+                                <?= $method['value'] === $block->getDefaultPaymentMethod() ? 'selected="selected"' : '' ?>>
+                                <?= $block->escapeHtml($method['label']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+                <label><?= $block->escapeHtml(__('Shipping method code')) ?><br/>
+                    <input type="text" name="shipping_method" class="admin__control-text"
+                           value="<?= $block->escapeHtmlAttr($block->getDefaultShippingMethod()) ?>"/></label>
+            </p>
+            <p class="qr-muted">
+                <?= $block->escapeHtml(__('Order totals are copied from the accepted quotation (grand total, tax, shipping, installation).')) ?>
+            </p>
+        </div>
+
+        <div class="page-actions">
+            <button type="submit" class="action-primary"><?= $block->escapeHtml(__('Create Magento Order')) ?></button>
+            <a class="action-secondary" href="<?= $block->escapeUrl($block->getBackUrl()) ?>">
+                <?= $block->escapeHtml(__('Cancel')) ?>
+            </a>
+        </div>
+    </form>
+</div>

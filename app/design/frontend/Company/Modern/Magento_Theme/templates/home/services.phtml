@@ -1,0 +1,39 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+?>
+<?php if (!$block->isSectionEnabled('services')) { return; } ?>
+<section class="hw-home hw-home-services">
+    <div class="hw-home-services__grid">
+        <div class="hw-home-service">
+            <span class="hw-home-service__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="7" cy="18" r="2" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="17" cy="18" r="2" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+            </span>
+            <h3 class="hw-home-service__title"><?= $block->escapeHtml(__('Delivery across Vietnam')) ?></h3>
+            <p class="hw-home-service__text"><?= $block->escapeHtml(__('Free delivery on orders from 5,000,000 VND, with the fee shown at checkout.')) ?></p>
+        </div>
+        <div class="hw-home-service">
+            <span class="hw-home-service__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M14 6l4 4-8 8H6v-4z" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M4 21h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+            </span>
+            <h3 class="hw-home-service__title"><?= $block->escapeHtml(__('Installation at checkout')) ?></h3>
+            <p class="hw-home-service__text"><?= $block->escapeHtml(__('Add assembly and installation for selected pieces when you order.')) ?></p>
+        </div>
+        <div class="hw-home-service">
+            <span class="hw-home-service__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 17L17 3l4 4L7 21H3z" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M13 7l4 4" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+            </span>
+            <h3 class="hw-home-service__title"><?= $block->escapeHtml(__('Made-to-measure quotes')) ?></h3>
+            <p class="hw-home-service__text"><?= $block->escapeHtml(__('Send a room or a list of pieces and our team will prepare a quote.')) ?></p>
+        </div>
+    </div>
+</section>

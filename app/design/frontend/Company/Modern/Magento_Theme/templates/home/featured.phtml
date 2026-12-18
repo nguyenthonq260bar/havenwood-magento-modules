@@ -1,0 +1,42 @@
+<?php
+/**
+ * Homepage — New arrivals.
+ *
+ * @var \Company\HomeContent\Block\Home $block
+ */
+if (!$block->isSectionEnabled('featured')) {
+    return;
+}
+$products = $block->getFeaturedProducts(8);
+if (!$products) {
+    return;
+}
+?>
+<section class="hw-home hw-home-featured">
+    <div class="hw-home-section-head">
+        <h2 class="hw-home-section-title"><?= $block->escapeHtml(__('New in the collection')) ?></h2>
+        <a class="hw-home-link" href="<?= $block->escapeUrl($block->getUrl('living-room.html')) ?>">
+            <?= $block->escapeHtml(__('Shop all')) ?>
+        </a>
+    </div>
+
+    <div class="hw-home-products">
+        <?php foreach ($products as $product): ?>
+            <a class="hw-home-product" href="<?= $block->escapeUrl($product['url']) ?>">
+                <span class="hw-home-product__media<?= $product['image'] === '' ? ' hw-home-product__media--mono' : '' ?>">
+                    <?php if ($product['image'] !== ''): ?>
+                        <img src="<?= $block->escapeUrl($product['image']) ?>"
+                             alt="<?= $block->escapeHtmlAttr($product['name']) ?>"
+                             loading="lazy" width="480" height="640"/>
+                    <?php else: ?>
+                        <span class="hw-home-product__initial"><?= $block->escapeHtml($product['initial']) ?></span>
+                    <?php endif; ?>
+                </span>
+                <span class="hw-home-product__body">
+                    <span class="hw-home-product__name"><?= $block->escapeHtml($product['name']) ?></span>
+                    <span class="hw-home-product__price"><?= /* @noEscape */ $product['price'] ?></span>
+                </span>
+            </a>
+        <?php endforeach; ?>
+    </div>
+</section>

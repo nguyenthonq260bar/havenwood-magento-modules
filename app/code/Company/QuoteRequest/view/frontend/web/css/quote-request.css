@@ -1,0 +1,15 @@
+.qr-block { max-width: 900px; }
+.qr-section { margin-bottom: 2.4rem; }
+.qr-item { border: 1px solid #d1d1d1; padding: 1.6rem; margin-bottom: 1.6rem; }
+.qr-dimensions { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+.qr-dimensions .field { flex: 1 1 120px; }
+.qr-honeypot { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+.qr-access-link { word-break: break-all; }
+.qr-table { width: 100%; border-collapse: collapse; }
+.qr-table th, .qr-table td { border-bottom: 1px solid #e3e3e3; padding: .8rem; text-align: left; vertical-align: top; }
+.qr-status { font-weight: 600; }
+.qr-quotation { border: 1px solid #d1d1d1; padding: 1.6rem; margin-top: 1.6rem; }
+.qr-totals { width: 100%; max-width: 360px; margin-left: auto; }
+.qr-totals td { padding: .4rem .8rem; }
+.qr-totals .qr-grand td { font-weight: 700; border-top: 2px solid #333; }
+.qr-actions { margin-top: 1.6rem; display: flex; gap: 1.2rem; flex-wrap: wrap; }

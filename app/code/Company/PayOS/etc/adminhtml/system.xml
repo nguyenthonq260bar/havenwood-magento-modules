@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="payment">
+            <group id="payos" translate="label" type="text" sortOrder="20"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>payOS</label>
+                <comment>Bước 1: mới khai báo phương thức, chưa gọi API payOS.</comment>
+
+                <field id="active" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+
+                <field id="title" translate="label" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Title</label>
+                    <comment>Tiêu đề hiển thị ở bước chọn phương thức thanh toán.</comment>
+                </field>
+
+                <field id="order_status" translate="label" type="select" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>New Order Status</label>
+                    <source_model>Magento\Sales\Model\Config\Source\Order\Status</source_model>
+                </field>
+
+                <field id="client_id" translate="label" type="obscure" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Client ID</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment>payOS Client ID (lưu dạng mã hoá).</comment>
+                </field>
+
+                <field id="api_key" translate="label" type="obscure" sortOrder="50"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>API Key</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment>payOS API Key (lưu dạng mã hoá).</comment>
+                </field>
+
+                <field id="checksum_key" translate="label" type="obscure" sortOrder="60"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Checksum Key</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment>Dùng để ký và xác minh chữ ký webhook (lưu dạng mã hoá).</comment>
+                </field>
+
+                <field id="vnd_rate" translate="label comment" type="text" sortOrder="65"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Tỷ giá VND</label>
+                    <comment><![CDATA[Số VND cho 1 đơn vị tiền tệ của đơn hàng (VD: 1 USD = 25000 VND). Bắt buộc khi đơn hàng không dùng VND.]]></comment>
+                    <validate>validate-number validate-zero-or-greater</validate>
+                </field>
+                <field id="allowspecific" translate="label" type="allowspecific" sortOrder="70"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Payment from Applicable Countries</label>
+                    <source_model>Magento\Payment\Model\Config\Source\Allspecificcountries</source_model>
+                </field>
+
+                <field id="specificcountry" translate="label" type="multiselect" sortOrder="80"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Payment from Specific Countries</label>
+                    <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
+                    <can_be_empty>1</can_be_empty>
+                </field>
+
+                <field id="reconcile_enabled" translate="label comment" type="select" sortOrder="100"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Payment Reconciliation</label>
+                    <comment>Cron periodically queries payOS for PENDING transactions and processes verified PAID results through the webhook processor.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="reconcile_batch_size" translate="label" type="text" sortOrder="110"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Reconciliation Batch Size</label>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                </field>
+                <field id="reconcile_max_attempts" translate="label" type="text" sortOrder="120"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Max Reconciliation Attempts</label>
+                    <comment>After this many failed attempts the transaction is left in PENDING and flagged for manual review.</comment>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                </field>
+                <field id="reconcile_min_age_minutes" translate="label" type="text" sortOrder="130"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Minimum Transaction Age (minutes)</label>
+                    <validate>validate-number validate-zero-or-greater</validate>
+                </field>
+                <field id="sort_order" translate="label" type="text" sortOrder="90"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Sort Order</label>
+                    <validate>validate-number validate-zero-or-greater</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,14 @@
+<!--@subject Payment link for order {{var data.order_increment_id}} ({{var data.store_name}}) @-->
+{{template config_path="design/email/header_template"}}
+<p>Dear {{var data.customer_name}},</p>
+<p>Your quotation <strong>{{var data.quotation_number}}</strong> for request
+<strong>{{var data.request_number}}</strong> has been converted to order
+<strong>{{var data.order_increment_id}}</strong>.</p>
+<table cellpadding="6" cellspacing="0" border="0">
+    <tr><td>Amount to pay</td><td><strong>{{var data.order_total}}</strong></td></tr>
+</table>
+<p>Pay securely with payOS using the link below:</p>
+<p><a href="{{var data.payment_url}}">{{var data.payment_url}}</a></p>
+<p>If you have already paid, please ignore this message. The payment status is confirmed
+automatically after payOS notifies the store.</p>
+{{template config_path="design/email/footer_template"}}

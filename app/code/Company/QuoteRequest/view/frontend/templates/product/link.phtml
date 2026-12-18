@@ -1,0 +1,15 @@
+<?php
+/**
+ * "Request a Quote" link on the product page.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ */
+$product = $block->getLayout()->getBlock('product.info')?->getProduct();
+$productId = $product ? (int)$product->getId() : 0;
+?>
+<div class="qr-product-link">
+    <a class="action secondary"
+       href="<?= $block->escapeUrl($block->getUrl('quoterequest', $productId ? ['product_id' => $productId] : [])) ?>">
+        <span><?= $block->escapeHtml(__('Need a custom size? Request a quote')) ?></span>
+    </a>
+</div>

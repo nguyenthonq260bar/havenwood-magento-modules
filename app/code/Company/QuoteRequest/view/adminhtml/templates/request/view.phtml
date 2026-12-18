@@ -1,0 +1,280 @@
+<?php
+/**
+ * Admin quote request detail.
+ *
+ * @var \Company\QuoteRequest\Block\Adminhtml\Request\View $block
+ */
+$request = $block->getQuoteRequest();
+if (!$request) {
+    return;
+}
+$requestId = (int)$request->getId();
+$assignment = $block->getAssignment();
+$formKey = $block->getFormKey();
+?>
+<div class="qr-admin">
+    <div class="qr-admin-grid">
+        <div class="qr-admin-col">
+            <div class="admin__fieldset-wrapper">
+                <div class="admin__fieldset-wrapper-title">
+                    <strong class="title"><?= $block->escapeHtml(__('Customer information')) ?></strong>
+                </div>
+                <table class="data-grid">
+                    <tbody>
+                        <tr><th><?= $block->escapeHtml(__('Request #')) ?></th><td><?= $block->escapeHtml((string)$request->getData('request_number')) ?></td></tr>
+                        <tr><th><?= $block->escapeHtml(__('Status')) ?></th><td><strong><?= $block->escapeHtml($request->getStatusLabel()) ?></strong></td></tr>
+                        <tr><th><?= $block->escapeHtml(__('Name')) ?></th><td><?= $block->escapeHtml((string)$request->getData('customer_name')) ?></td></tr>
+                        <tr><th><?= $block->escapeHtml(__('Email')) ?></th><td><?= $block->escapeHtml((string)$request->getData('customer_email')) ?></td></tr>
+                        <tr><th><?= $block->escapeHtml(__('Phone')) ?></th><td><?= $block->escapeHtml((string)$request->getData('customer_phone')) ?></td></tr>
+                        <tr><th><?= $block->escapeHtml(__('Customer type')) ?></th><td><?= (int)$request->getData('is_guest') ? $block->escapeHtml(__('Guest')) : $block->escapeHtml(__('Registered customer')) ?></td></tr>
+                        <tr><th><?= $block->escapeHtml(__('Created')) ?></th><td><?= $block->escapeHtml((string)$request->getData('created_at')) ?></td></tr>
+                    </tbody>
+                </table>
+
+                <?php if ((string)$request->getData('customer_note') !== ''): ?>
+                    <h4><?= $block->escapeHtml(__('Customer note')) ?></h4>
+                    <p><?= nl2br($block->escapeHtml((string)$request->getData('customer_note'))) ?></p>
+                <?php endif; ?>
+            </div>
+
+            <div class="admin__fieldset-wrapper">
+                <div class="admin__fieldset-wrapper-title">
+                    <strong class="title"><?= $block->escapeHtml(__('Request items (original specification)')) ?></strong>
+                </div>
+                <table class="data-grid">
+                    <thead>
+                        <tr>
+                            <th><?= $block->escapeHtml(__('Product')) ?></th>
+                            <th><?= $block->escapeHtml(__('Dimensions')) ?></th>
+                            <th><?= $block->escapeHtml(__('Material / Color')) ?></th>
+                            <th><?= $block->escapeHtml(__('Qty')) ?></th>
+                            <th><?= $block->escapeHtml(__('Revised specification')) ?></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($block->getItems() as $item): ?>
+                        <?php $revised = $item->getRevisedSpec(); ?>
+                        <tr>
+                            <td>
+                                <strong><?= $block->escapeHtml((string)$item->getData('product_name')) ?></strong>
+                                <?php if ((int)$item->getData('is_custom') === 1): ?>
+                                    <br/><em><?= $block->escapeHtml(__('Custom product')) ?></em>
+                                <?php elseif ((string)$item->getData('product_sku') !== ''): ?>
+                                    <br/><code><?= $block->escapeHtml((string)$item->getData('product_sku')) ?></code>
+                                <?php endif; ?>
+                                <?php if ((string)$item->getData('description') !== ''): ?>
+                                    <div class="qr-muted"><?= nl2br($block->escapeHtml((string)$item->getData('description'))) ?></div>
+                                <?php endif; ?>
+                            </td>
+                            <td>
+                                <?= $block->escapeHtml(trim(
+                                    (string)$item->getData('width') . ' × ' . (string)$item->getData('depth') . ' × ' . (string)$item->getData('height'),
+                                    ' ×'
+                                )) ?>
+                                <?= $block->escapeHtml((string)$item->getData('dimension_unit')) ?>
+                            </td>
+                            <td><?= $block->escapeHtml(trim((string)$item->getData('material') . ' / ' . (string)$item->getData('color'), ' /')) ?></td>
+                            <td><?= (float)$item->getData('qty') ?></td>
+                            <td>
+                                <?php if ($revised !== []): ?>
+                                    <div class="qr-revised">
+                                        <?php foreach ($revised as $key => $value): ?>
+                                            <div><strong><?= $block->escapeHtml((string)$key) ?>:</strong> <?= $block->escapeHtml((string)$value) ?></div>
+                                        <?php endforeach; ?>
+                                    </div>
+                                <?php endif; ?>
+                                <details>
+                                    <summary><?= $block->escapeHtml(__('Add / update revision')) ?></summary>
+                                    <form method="post" action="<?= $block->escapeUrl($block->getUrl('quoterequest/request/revise')) ?>">
+                                        <input type="hidden" name="form_key" value="<?= $block->escapeHtmlAttr($formKey) ?>"/>
+                                        <input type="hidden" name="request_id" value="<?= $requestId ?>"/>
+                                        <input type="hidden" name="item_id" value="<?= (int)$item->getId() ?>"/>
+                                        <p>
+                                            <label><?= $block->escapeHtml(__('Note')) ?><br/>
+                                                <textarea name="note" rows="2" class="admin__control-textarea"></textarea>
+                                            </label>
+                                        </p>
+                                        <p>
+                                            <label><?= $block->escapeHtml(__('Material')) ?><br/>
+                                                <input type="text" name="material" class="admin__control-text"/>
+                                            </label>
+                                            <label><?= $block->escapeHtml(__('Color')) ?><br/>
+                                                <input type="text" name="color" class="admin__control-text"/>
+                                            </label>
+                                        </p>
+                                        <p>
+                                            <label>W <input type="text" name="width" class="admin__control-text qr-mini"/></label>
+                                            <label>D <input type="text" name="depth" class="admin__control-text qr-mini"/></label>
+                                            <label>H <input type="text" name="height" class="admin__control-text qr-mini"/></label>
+                                        </p>
+                                        <button type="submit" class="action-secondary"><?= $block->escapeHtml(__('Save revision')) ?></button>
+                                    </form>
+                                </details>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+
+            <?php $attachments = $block->getAttachments(); ?>
+            <?php if ($attachments !== []): ?>
+                <div class="admin__fieldset-wrapper">
+                    <div class="admin__fieldset-wrapper-title">
+                        <strong class="title"><?= $block->escapeHtml(__('Attachments')) ?></strong>
+                    </div>
+                    <ul>
+                        <?php foreach ($attachments as $attachment): ?>
+                            <li>
+                                <a href="<?= $block->escapeUrl($block->getAttachmentUrl((int)$attachment->getId())) ?>">
+                                    <?= $block->escapeHtml((string)$attachment->getData('original_name')) ?>
+                                </a>
+                                <span class="qr-muted">(<?= $block->escapeHtml((string)$attachment->getData('mime_type')) ?>,
+                                    <?= (int)round(((int)$attachment->getData('size_bytes')) / 1024) ?> KB)</span>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
+
+            <div class="admin__fieldset-wrapper">
+                <div class="admin__fieldset-wrapper-title">
+                    <strong class="title"><?= $block->escapeHtml(__('Quotation history')) ?></strong>
+                </div>
+                <?php $quotations = $block->getQuotations(); ?>
+                <?php if ($quotations === []): ?>
+                    <p class="qr-muted"><?= $block->escapeHtml(__('No quotation yet.')) ?></p>
+                <?php else: ?>
+                    <table class="data-grid">
+                        <thead>
+                            <tr>
+                                <th><?= $block->escapeHtml(__('Quotation #')) ?></th>
+                                <th><?= $block->escapeHtml(__('Version')) ?></th>
+                                <th><?= $block->escapeHtml(__('Status')) ?></th>
+                                <th><?= $block->escapeHtml(__('Grand total')) ?></th>
+                                <th><?= $block->escapeHtml(__('Valid until')) ?></th>
+                                <th><?= $block->escapeHtml(__('Action')) ?></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <?php foreach ($quotations as $quotation): ?>
+                            <tr>
+                                <td><?= $block->escapeHtml((string)$quotation->getData('quotation_number')) ?><?= (int)$quotation->getData('is_current') ? ' ★' : '' ?></td>
+                                <td><?= (int)$quotation->getData('version') ?></td>
+                                <td><?= $block->escapeHtml($quotation->getStatusLabel()) ?></td>
+                                <td><?= $block->escapeHtml($block->formatMoney($quotation->getData('grand_total'))) ?></td>
+                                <td><?= $block->escapeHtml((string)$quotation->getData('valid_until')) ?></td>
+                                <td>
+                                    <a href="<?= $block->escapeUrl($block->getUrl('quoterequest/quotation/view', ['quotation_id' => (int)$quotation->getId()])) ?>"><?= $block->escapeHtml(__('View')) ?></a>
+                                    &nbsp;|&nbsp;
+                                    <a target="_blank" href="<?= $block->escapeUrl($block->getUrl('quoterequest/quotation/print', ['quotation_id' => (int)$quotation->getId()])) ?>"><?= $block->escapeHtml(__('Print')) ?></a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                <?php endif; ?>
+                <p class="qr-actions">
+                    <a class="action-primary" href="<?= $block->escapeUrl($block->getNewQuotationUrl($requestId)) ?>">
+                        <?= $block->escapeHtml(__('Create quotation')) ?>
+                    </a>
+                </p>
+            </div>
+        </div>
+
+        <div class="qr-admin-col qr-admin-side">
+            <div class="admin__fieldset-wrapper">
+                <div class="admin__fieldset-wrapper-title">
+                    <strong class="title"><?= $block->escapeHtml(__('Assignment')) ?></strong>
+                </div>
+                <form method="post" action="<?= $block->escapeUrl($block->getUrl('quoterequest/request/assign')) ?>">
+                    <input type="hidden" name="form_key" value="<?= $block->escapeHtmlAttr($formKey) ?>"/>
+                    <input type="hidden" name="request_id" value="<?= $requestId ?>"/>
+                    <select name="admin_user_id" class="admin__control-select">
+                        <?php foreach ($block->getAdminUserOptions() as $option): ?>
+                            <option value="<?= $block->escapeHtmlAttr((string)$option['value']) ?>"
+                                <?= (string)$option['value'] === (string)$request->getData('assigned_admin_user_id') ? 'selected="selected"' : '' ?>>
+                                <?= $block->escapeHtml((string)$option['label']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                    <button type="submit" class="action-secondary"><?= $block->escapeHtml(__('Save assignment')) ?></button>
+                    <?php if ($assignment): ?>
+                        <p class="qr-muted"><?= $block->escapeHtml(__('Assigned to %1', (string)$assignment->getData('admin_user_name'))) ?></p>
+                    <?php endif; ?>
+                </form>
+            </div>
+
+            <div class="admin__fieldset-wrapper">
+                <div class="admin__fieldset-wrapper-title">
+                    <strong class="title"><?= $block->escapeHtml(__('Status actions')) ?></strong>
+                </div>
+                <form method="post" action="<?= $block->escapeUrl($block->getUrl('quoterequest/request/status')) ?>" class="qr-inline-form">
+                    <input type="hidden" name="form_key" value="<?= $block->escapeHtmlAttr($formKey) ?>"/>
+                    <input type="hidden" name="request_id" value="<?= $requestId ?>"/>
+                    <input type="text" name="comment" class="admin__control-text" placeholder="<?= $block->escapeHtmlAttr(__('Reason / comment (optional)')) ?>"/>
+                    <button type="submit" name="action" value="start_review" class="action-secondary"><?= $block->escapeHtml(__('Start review')) ?></button>
+                    <button type="submit" name="action" value="close" class="action-secondary"><?= $block->escapeHtml(__('Close request')) ?></button>
+                </form>
+            </div>
+
+            <div class="admin__fieldset-wrapper">
+                <div class="admin__fieldset-wrapper-title">
+                    <strong class="title"><?= $block->escapeHtml(__('Internal notes (private)')) ?></strong>
+                </div>
+                <form method="post" action="<?= $block->escapeUrl($block->getUrl('quoterequest/request/note')) ?>">
+                    <input type="hidden" name="form_key" value="<?= $block->escapeHtmlAttr($formKey) ?>"/>
+                    <input type="hidden" name="request_id" value="<?= $requestId ?>"/>
+                    <textarea name="note" rows="3" class="admin__control-textarea" required="required"
+                              placeholder="<?= $block->escapeHtmlAttr(__('Visible to staff only')) ?>"></textarea>
+                    <button type="submit" class="action-secondary"><?= $block->escapeHtml(__('Add note')) ?></button>
+                </form>
+                <?php foreach ($block->getNotes() as $note): ?>
+                    <div class="qr-note-item">
+                        <div class="qr-muted">
+                            <?= $block->escapeHtml((string)$note->getData('admin_user_name')) ?>
+                            · <?= $block->escapeHtml((string)$note->getData('created_at')) ?>
+                        </div>
+                        <div><?= nl2br($block->escapeHtml((string)$note->getData('note'))) ?></div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+
+            <div class="admin__fieldset-wrapper">
+                <div class="admin__fieldset-wrapper-title">
+                    <strong class="title"><?= $block->escapeHtml(__('Status & audit history')) ?></strong>
+                </div>
+                <table class="data-grid">
+                    <thead>
+                        <tr>
+                            <th><?= $block->escapeHtml(__('When')) ?></th>
+                            <th><?= $block->escapeHtml(__('What')) ?></th>
+                            <th><?= $block->escapeHtml(__('By')) ?></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($block->getHistory() as $entry): ?>
+                        <tr>
+                            <td><?= $block->escapeHtml((string)$entry->getData('created_at')) ?></td>
+                            <td>
+                                <?= $block->escapeHtml((string)$entry->getData('entity_type')) ?>:
+                                <?= $block->escapeHtml((string)$entry->getData('from_status')) ?>
+                                → <?= $block->escapeHtml((string)$entry->getData('to_status')) ?>
+                                <?php if ((string)$entry->getData('comment') !== ''): ?>
+                                    <div class="qr-muted"><?= $block->escapeHtml((string)$entry->getData('comment')) ?></div>
+                                <?php endif; ?>
+                            </td>
+                            <td>
+                                <?= $block->escapeHtml($block->getActorLabel((string)$entry->getData('actor_type'))) ?>
+                                <?php if ((string)$entry->getData('actor_name') !== ''): ?>
+                                    <div class="qr-muted"><?= $block->escapeHtml((string)$entry->getData('actor_name')) ?></div>
+                                <?php endif; ?>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+<?php
+/** @var \Company\HomeContent\Block\Home $block */
+if (!$block->isSectionEnabled('cta')) {
+    return;
+}
+$title = $block->getHomeConfig('cta/title', 'Planning a whole room?');
+$text = $block->getHomeConfig('cta/text', 'Tell us the room, the size and the look you want. We will come back with a complete quotation.');
+$label = $block->getHomeConfig('cta/label', 'Start a quote');
+$url = $block->getHomeConfig('cta/url', 'request-quote');
+$href = preg_match('#^https?://#i', $url) ? $url : $block->getUrl($url);
+?>
+<section class="hw-home hw-home-cta">
+    <div class="hw-home-cta__inner">
+        <div>
+            <h2 class="hw-home-cta__title"><?= $block->escapeHtml($title) ?></h2>
+            <p class="hw-home-cta__text"><?= $block->escapeHtml($text) ?></p>
+        </div>
+        <a class="hw-home-btn hw-home-btn--coral" href="<?= $block->escapeUrl($href) ?>">
+            <?= $block->escapeHtml($label) ?>
+        </a>
+    </div>
+</section>

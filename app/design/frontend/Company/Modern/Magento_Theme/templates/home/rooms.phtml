@@ -1,0 +1,34 @@
+<?php
+/**
+ * Homepage — Shop by room.
+ *
+ * @var \Company\HomeContent\Block\Home $block
+ */
+if (!$block->isSectionEnabled('rooms')) {
+    return;
+}
+$rooms = $block->getRooms();
+if (!$rooms) {
+    return;
+}
+?>
+<section class="hw-home hw-home-rooms">
+    <div class="hw-home-section-head">
+        <h2 class="hw-home-section-title"><?= $block->escapeHtml(__('Shop by room')) ?></h2>
+        <a class="hw-home-link" href="<?= $block->escapeUrl($block->getUrl('')) ?>">
+            <?= $block->escapeHtml(__('All furniture')) ?>
+        </a>
+    </div>
+
+    <div class="hw-home-rooms__grid">
+        <?php $i = 1; foreach ($rooms as $room): ?>
+            <a class="hw-home-room" href="<?= $block->escapeUrl($room['url']) ?>">
+                <span class="hw-home-room__index"><?= str_pad((string)$i, 2, '0', STR_PAD_LEFT) ?></span>
+                <span class="hw-home-room__name"><?= $block->escapeHtml($room['name']) ?></span>
+                <?php if ($room['text'] !== ''): ?>
+                    <span class="hw-home-room__text"><?= $block->escapeHtml($room['text']) ?></span>
+                <?php endif; ?>
+            </a>
+        <?php $i++; endforeach; ?>
+    </div>
+</section>

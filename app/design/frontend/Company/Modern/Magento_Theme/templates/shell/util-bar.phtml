@@ -1,0 +1,12 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+?>
+<div class="hw-util">
+    <div class="hw-container hw-util__inner">
+        <p class="hw-util__msg"><?= $block->escapeHtml(__('Free delivery on orders from 5,000,000 VND')) ?></p>
+        <div class="hw-util__links">
+            <a href="<?= $block->escapeUrl($block->getUrl('shipping-delivery')) ?>"><?= $block->escapeHtml(__('Delivery')) ?></a>
+            <a href="<?= $block->escapeUrl($block->getUrl('contact-us')) ?>"><?= $block->escapeHtml(__('Contact')) ?></a>
+        </div>
+    </div>
+</div>

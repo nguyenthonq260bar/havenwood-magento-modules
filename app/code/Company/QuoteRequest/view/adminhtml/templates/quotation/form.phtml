@@ -1,0 +1,121 @@
+<?php
+/**
+ * Create / edit draft quotation.
+ *
+ * @var \Company\QuoteRequest\Block\Adminhtml\Quotation\Form $block
+ */
+$request = $block->getQuoteRequest();
+$quotation = $block->getQuotation();
+if (!$request) {
+    return;
+}
+?>
+<div class="qr-admin" data-mage-init='{"Company_QuoteRequest/js/quotation-items": {"items": <?= /* @noEscape */ $block->getItemsJson() ?>}}'>
+    <form method="post" action="<?= $block->escapeUrl($block->getSaveUrl()) ?>" id="qr-quotation-form">
+        <input type="hidden" name="form_key" value="<?= $block->escapeHtmlAttr($block->getFormKey()) ?>"/>
+        <input type="hidden" name="request_id" value="<?= (int)$request->getId() ?>"/>
+        <input type="hidden" name="quotation_id" value="<?= $quotation ? (int)$quotation->getId() : 0 ?>"/>
+        <input type="hidden" name="items_json" value=""/>
+
+        <div class="admin__fieldset-wrapper">
+            <div class="admin__fieldset-wrapper-title">
+                <strong class="title">
+                    <?= $block->escapeHtml(__('Quotation for %1', (string)$request->getData('request_number'))) ?>
+                    <?php if ($quotation): ?>
+                        — <?= $block->escapeHtml((string)$quotation->getData('quotation_number')) ?>
+                        (<?= $block->escapeHtml(__('version %1', (int)$quotation->getData('version'))) ?>)
+                    <?php endif; ?>
+                </strong>
+            </div>
+
+            <div class="admin__field">
+                <label class="admin__field-label"><span><?= $block->escapeHtml(__('Items')) ?></span></label>
+                <table class="data-grid" id="qr-quotation-items">
+                    <thead>
+                        <tr>
+                            <th><?= $block->escapeHtml(__('Name')) ?></th>
+                            <th><?= $block->escapeHtml(__('SKU')) ?></th>
+                            <th><?= $block->escapeHtml(__('Qty')) ?></th>
+                            <th><?= $block->escapeHtml(__('Unit price')) ?></th>
+                            <th><?= $block->escapeHtml(__('Discount')) ?></th>
+                            <th><?= $block->escapeHtml(__('Tax %')) ?></th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <button type="button" class="action-secondary" data-role="qr-add-item">
+                    <?= $block->escapeHtml(__('+ Add item')) ?>
+                </button>
+            </div>
+
+            <div class="admin__field">
+                <label class="admin__field-label"><span><?= $block->escapeHtml(__('Fees & tax')) ?></span></label>
+                <p>
+                    <label><?= $block->escapeHtml(__('Tax rate on fees (%)')) ?><br/>
+                        <input type="text" name="tax_rate" class="admin__control-text qr-mini"
+                               value="<?= (float)($quotation?->getData('tax_rate') ?? 0) ?>"/>
+                    </label>
+                    <label><?= $block->escapeHtml(__('Shipping fee')) ?><br/>
+                        <input type="text" name="shipping_fee" class="admin__control-text qr-mini"
+                               value="<?= (float)($quotation?->getData('shipping_fee') ?? 0) ?>"/>
+                    </label>
+                    <label><?= $block->escapeHtml(__('Installation fee')) ?><br/>
+                        <input type="text" name="installation_fee" class="admin__control-text qr-mini"
+                               value="<?= (float)($quotation?->getData('installation_fee') ?? 0) ?>"/>
+                    </label>
+                    <label><?= $block->escapeHtml(__('Valid until')) ?><br/>
+                        <input type="date" name="valid_until" class="admin__control-text"
+                               value="<?= $block->escapeHtmlAttr($block->getDefaultValidUntil()) ?>"/>
+                    </label>
+                </p>
+            </div>
+
+            <div class="admin__field">
+                <label class="admin__field-label"><span><?= $block->escapeHtml(__('Terms')) ?></span></label>
+                <p>
+                    <label><?= $block->escapeHtml(__('Payment terms')) ?><br/>
+                        <textarea name="payment_terms" rows="2" class="admin__control-textarea"><?= $block->escapeHtml($block->getDefaultPaymentTerms()) ?></textarea>
+                    </label>
+                </p>
+                <p>
+                    <label><?= $block->escapeHtml(__('Warranty')) ?><br/>
+                        <textarea name="warranty_terms" rows="2" class="admin__control-textarea"><?= $block->escapeHtml($block->getDefaultWarranty()) ?></textarea>
+                    </label>
+                </p>
+                <p>
+                    <label><?= $block->escapeHtml(__('Included services')) ?><br/>
+                        <textarea name="included_services" rows="2" class="admin__control-textarea"><?= $block->escapeHtml((string)$quotation?->getData('included_services')) ?></textarea>
+                    </label>
+                </p>
+                <p>
+                    <label><?= $block->escapeHtml(__('Excluded services')) ?><br/>
+                        <textarea name="excluded_services" rows="2" class="admin__control-textarea"><?= $block->escapeHtml((string)$quotation?->getData('excluded_services')) ?></textarea>
+                    </label>
+                </p>
+            </div>
+
+            <div class="page-actions">
+                <button type="submit" class="action-primary"><?= $block->escapeHtml(__('Save draft')) ?></button>
+                <a class="action-secondary"
+                   href="<?= $block->escapeUrl($block->getUrl('quoterequest/request/view', ['request_id' => (int)$request->getId()])) ?>">
+                    <?= $block->escapeHtml(__('Cancel')) ?>
+                </a>
+            </div>
+        </div>
+    </form>
+
+    <template id="qr-quotation-item-template">
+        <tr data-role="qr-quotation-item">
+            <td><input type="text" data-field="name" class="admin__control-text" required="required"/></td>
+            <td><input type="text" data-field="sku" class="admin__control-text"/></td>
+            <td><input type="text" data-field="qty" class="admin__control-text qr-mini" value="1"/></td>
+            <td><input type="text" data-field="unit_price" class="admin__control-text qr-mini" value="0"/></td>
+            <td><input type="text" data-field="discount_amount" class="admin__control-text qr-mini" value="0"/></td>
+            <td><input type="text" data-field="tax_rate" class="admin__control-text qr-mini" value="0"/></td>
+            <td><button type="button" class="action-secondary" data-role="qr-remove-item">×</button></td>
+            <input type="hidden" data-field="request_item_id" value=""/>
+            <input type="hidden" data-field="description" value=""/>
+        </tr>
+    </template>
+</div>

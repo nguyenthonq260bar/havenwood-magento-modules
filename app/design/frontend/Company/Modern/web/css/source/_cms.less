@@ -1,0 +1,317 @@
+//
+//  CMS pages + 404 — typography & layout
+//  Lưu ý: body class là `cms-page-view` / `cms-no-route`, nên mọi rule nội dung
+//  PHẢI nằm trong `.column.main`, tránh đè header/footer (cùng nằm trong body).
+//  _____________________________________________
+
+.cms-page-view,
+.cms-no-route {
+
+    .page-main {
+        padding-top: @hw-s7;
+        padding-bottom: @hw-s8;
+    }
+
+    .page-title-wrapper {
+        max-width: 820px;
+        margin: 0 auto @hw-s6;
+        padding-bottom: @hw-s4;
+        border-bottom: 1px solid @hw-line;
+    }
+
+    .page-title {
+        margin: 0;
+        color: @hw-charcoal;
+        font-family: @hw-font-display;
+        font-size: 40px;
+        font-weight: 400;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+    }
+
+    .columns {
+        display: block;
+    }
+
+    // ----------------------------------------------------------- nội dung ---
+    .column.main {
+        float: none;
+        width: 100%;
+        max-width: 820px;
+        margin: 0 auto;
+        padding-bottom: 0;
+        color: @hw-text;
+        font-size: 16px;
+        line-height: 1.75;
+
+        > p:first-of-type {
+            margin-bottom: @hw-s5;
+            color: @hw-charcoal;
+            font-size: 18px;
+            line-height: 1.65;
+        }
+
+        h2 {
+            margin: @hw-s7 0 @hw-s4;
+            color: @hw-charcoal;
+            font-family: @hw-font-display;
+            font-size: 30px;
+            font-weight: 400;
+            line-height: 1.25;
+        }
+
+        h3 {
+            margin: @hw-s6 0 @hw-s3;
+            color: @hw-charcoal;
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            line-height: 1.4;
+        }
+
+        h2 + h3 {
+            margin-top: @hw-s5;
+        }
+
+        p {
+            margin: 0 0 @hw-s4;
+        }
+
+        strong,
+        b {
+            color: @hw-charcoal;
+            font-weight: 600;
+        }
+
+        em {
+            color: @hw-text-2;
+        }
+
+        ul,
+        ol {
+            margin: 0 0 @hw-s5;
+            padding-left: 0;
+        }
+
+        ul li {
+            position: relative;
+            margin-bottom: @hw-s2;
+            padding-left: 22px;
+            list-style: none;
+        }
+
+        ul li::before {
+            position: absolute;
+            top: 11px;
+            left: 4px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: @hw-coral;
+            content: '';
+        }
+
+        ol {
+            counter-reset: hw-step;
+            list-style: none;
+        }
+
+        ol li {
+            position: relative;
+            margin-bottom: @hw-s3;
+            padding-left: 34px;
+            counter-increment: hw-step;
+        }
+
+        ol li::before {
+            position: absolute;
+            top: 1px;
+            left: 0;
+            width: 22px;
+            height: 22px;
+            border: 1px solid @hw-line;
+            border-radius: 50%;
+            color: @hw-charcoal;
+            font-family: @hw-font-sans;
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 20px;
+            text-align: center;
+            content: counter(hw-step);
+        }
+
+        a {
+            color: @hw-charcoal;
+            text-decoration: underline;
+            text-decoration-color: fade(@hw-coral, 60%);
+            text-underline-offset: 3px;
+            transition: color @hw-transition;
+        }
+
+        a:hover {
+            color: @hw-coral-dark;
+        }
+
+        table {
+            width: 100%;
+            margin: @hw-s5 0 @hw-s6;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        th {
+            padding: @hw-s3;
+            border-bottom: 1px solid @hw-charcoal;
+            color: @hw-charcoal;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-align: left;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: @hw-s3;
+            border-bottom: 1px solid @hw-line;
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .hw-note {
+            margin: @hw-s5 0;
+            padding: @hw-s4 @hw-s5;
+            border-left: 3px solid @hw-coral;
+            background: @hw-soft;
+            color: @hw-charcoal;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .action.primary,
+        .action.primary:visited {
+            display: inline-block;
+            margin-top: @hw-s3;
+            padding: 14px 28px;
+            background: @hw-charcoal;
+            color: @hw-white;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: background @hw-transition;
+        }
+
+        .action.primary:hover {
+            background: @hw-coral-dark;
+            color: @hw-white;
+        }
+
+        .store-contact-information,
+        .hw-store-contact {
+            margin-top: @hw-s6;
+            padding: @hw-s5;
+            border: 1px solid @hw-line;
+            background: @hw-white;
+        }
+
+        &::after {
+            display: table;
+            clear: both;
+            content: '';
+        }
+    }
+}
+
+// ------------------------------------------------------------- no-route 404 ---
+.cms-no-route {
+    .page-main {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 56vh;
+        background: @hw-soft;
+    }
+
+    .page-title-wrapper {
+        margin-bottom: @hw-s4;
+        border-bottom: 0;
+        text-align: center;
+    }
+
+    .page-title {
+        font-size: 64px;
+        line-height: 1;
+    }
+
+    .column.main {
+        max-width: 560px;
+        text-align: center;
+
+        h2 {
+            margin-top: 0;
+            font-size: 46px;
+            line-height: 1.1;
+        }
+
+        ul {
+            display: inline-block;
+            margin: 0 auto @hw-s4;
+            text-align: left;
+        }
+    }
+}
+
+// ------------------------------------------------------------------- mobile ---
+@media (max-width: @hw-bp-md) {
+    .cms-page-view,
+    .cms-no-route {
+        .page-main {
+            padding-top: @hw-s5;
+            padding-bottom: @hw-s6;
+        }
+
+        .page-title-wrapper {
+            margin-bottom: @hw-s5;
+            padding: 0 16px @hw-s3;
+        }
+
+        .page-title {
+            font-size: 30px;
+        }
+
+        .column.main {
+            padding: 0 16px;
+            font-size: 15.5px;
+            line-height: 1.7;
+
+            > p:first-of-type {
+                font-size: 16.5px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            h3 {
+                font-size: 16px;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            th,
+            td {
+                padding: @hw-s2 6px;
+            }
+        }
+    }
+
+    .cms-no-route .page-title {
+        font-size: 48px;
+    }
+}

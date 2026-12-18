@@ -1,0 +1,206 @@
+<?php
+/**
+ * Request a quote form.
+ *
+ * @var \Company\QuoteRequest\Block\Form $block
+ */
+$products = $block->getProductOptions();
+$materials = $block->getMaterialOptions();
+$colors = $block->getColorOptions();
+$prefilled = $block->getPrefilledProductId();
+?>
+<div class="qr-block" data-mage-init='{"Company_QuoteRequest/js/quote-form": {"preselect": "<?= $block->escapeJs($prefilled ?? '') ?>"}}'>
+    <p class="qr-intro">
+        <?= $block->escapeHtml(__('Tell us what you need and we will prepare a tailored quotation. Custom sizes, materials and bulk orders are welcome.')) ?>
+    </p>
+
+    <?php if (!$block->isEnabled()): ?>
+        <div class="message notice">
+            <span><?= $block->escapeHtml(__('Request a Quote is currently unavailable.')) ?></span>
+        </div>
+    <?php endif; ?>
+
+    <form class="form qr-form"
+          action="<?= $block->escapeUrl($block->getUrl('quoterequest/index/submit')) ?>"
+          method="post"
+          enctype="multipart/form-data"
+          id="qr-form"
+          data-role="qr-form">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="items_json" value=""/>
+
+        <fieldset class="fieldset qr-section">
+            <legend class="legend"><span><?= $block->escapeHtml(__('Your contact details')) ?></span></legend>
+            <div class="field required">
+                <label class="label" for="qr-name"><span><?= $block->escapeHtml(__('Full name')) ?></span></label>
+                <div class="control">
+                    <input type="text" id="qr-name" name="customer_name" class="input-text"
+                           data-validate="{required:true}" maxlength="255"
+                           value="<?= $block->escapeHtmlAttr($block->getCustomerName()) ?>"/>
+                </div>
+            </div>
+            <div class="field required">
+                <label class="label" for="qr-email"><span><?= $block->escapeHtml(__('Email')) ?></span></label>
+                <div class="control">
+                    <input type="email" id="qr-email" name="customer_email" class="input-text"
+                           data-validate="{required:true,'validate-email':true}" maxlength="255"
+                           value="<?= $block->escapeHtmlAttr($block->getCustomerEmail()) ?>"/>
+                </div>
+            </div>
+            <div class="field">
+                <label class="label" for="qr-phone"><span><?= $block->escapeHtml(__('Phone')) ?></span></label>
+                <div class="control">
+                    <input type="text" id="qr-phone" name="customer_phone" class="input-text" maxlength="32"
+                           value="<?= $block->escapeHtmlAttr($block->getCustomerPhone()) ?>"/>
+                </div>
+            </div>
+            <div class="field">
+                <label class="label" for="qr-note"><span><?= $block->escapeHtml(__('Additional notes')) ?></span></label>
+                <div class="control">
+                    <textarea id="qr-note" name="customer_note" class="input-text" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="qr-honeypot" aria-hidden="true">
+                <label for="qr-website"><?= $block->escapeHtml(__('Website')) ?></label>
+                <input type="text" id="qr-website" name="company_website" tabindex="-1" autocomplete="off"/>
+            </div>
+        </fieldset>
+
+        <fieldset class="fieldset qr-section">
+            <legend class="legend"><span><?= $block->escapeHtml(__('Products you need')) ?></span></legend>
+
+            <div data-role="qr-items" class="qr-items"></div>
+
+            <button type="button" class="action secondary" data-role="qr-add">
+                <span><?= $block->escapeHtml(__('+ Add another product')) ?></span>
+            </button>
+
+            <template id="qr-item-template">
+                <fieldset class="fieldset qr-item" data-role="qr-item">
+                    <legend class="legend"><span><?= $block->escapeHtml(__('Product')) ?></span></legend>
+                    <div class="field">
+                        <label class="label"><span><?= $block->escapeHtml(__('Select a product (optional)')) ?></span></label>
+                        <div class="control">
+                            <select data-field="product_id" class="select">
+                                <option value=""><?= $block->escapeHtml(__('-- Custom product --')) ?></option>
+                                <?php foreach ($products as $product): ?>
+                                    <option value="<?= (int)$product['value'] ?>"
+                                            data-name="<?= $block->escapeHtmlAttr((string)$product['label']) ?>">
+                                        <?= $block->escapeHtml((string)$product['label']) ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label"><span><?= $block->escapeHtml(__('Custom product name / type')) ?></span></label>
+                        <div class="control">
+                            <input type="text" class="input-text" data-field="custom_name" maxlength="255"
+                                   placeholder="<?= $block->escapeHtmlAttr(__('e.g. Dining table, wardrobe...')) ?>"/>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label"><span><?= $block->escapeHtml(__('Description / requirements')) ?></span></label>
+                        <div class="control">
+                            <textarea class="input-text" data-field="description" rows="2"></textarea>
+                        </div>
+                    </div>
+                    <div class="qr-dimensions">
+                        <div class="field">
+                            <label class="label"><span><?= $block->escapeHtml(__('Width')) ?></span></label>
+                            <div class="control">
+                                <input type="number" step="0.01" min="0" class="input-text" data-field="width"/>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label class="label"><span><?= $block->escapeHtml(__('Depth')) ?></span></label>
+                            <div class="control">
+                                <input type="number" step="0.01" min="0" class="input-text" data-field="depth"/>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label class="label"><span><?= $block->escapeHtml(__('Height')) ?></span></label>
+                            <div class="control">
+                                <input type="number" step="0.01" min="0" class="input-text" data-field="height"/>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label class="label"><span><?= $block->escapeHtml(__('Unit')) ?></span></label>
+                            <div class="control">
+                                <select class="select" data-field="dimension_unit">
+                                    <option value="cm">cm</option>
+                                    <option value="mm">mm</option>
+                                    <option value="m">m</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label"><span><?= $block->escapeHtml(__('Material')) ?></span></label>
+                        <div class="control">
+                            <input type="text" class="input-text" data-field="material" list="qr-materials"
+                                   maxlength="128" placeholder="<?= $block->escapeHtmlAttr(__('e.g. Solid Oak, MDF, Fabric')) ?>"/>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label"><span><?= $block->escapeHtml(__('Color')) ?></span></label>
+                        <div class="control">
+                            <input type="text" class="input-text" data-field="color" list="qr-colors"
+                                   maxlength="128"/>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label"><span><?= $block->escapeHtml(__('Quantity')) ?></span></label>
+                        <div class="control">
+                            <input type="number" step="1" min="1" value="1" class="input-text" data-field="qty"/>
+                        </div>
+                    </div>
+                    <button type="button" class="action remove" data-role="qr-remove">
+                        <span><?= $block->escapeHtml(__('Remove this product')) ?></span>
+                    </button>
+                </fieldset>
+            </template>
+
+            <datalist id="qr-materials">
+                <?php foreach ($materials as $material): ?>
+                    <option value="<?= $block->escapeHtmlAttr($material) ?>"></option>
+                <?php endforeach; ?>
+            </datalist>
+            <datalist id="qr-colors">
+                <?php foreach ($colors as $color): ?>
+                    <option value="<?= $block->escapeHtmlAttr($color) ?>"></option>
+                <?php endforeach; ?>
+            </datalist>
+        </fieldset>
+
+        <fieldset class="fieldset qr-section">
+            <legend class="legend"><span><?= $block->escapeHtml(__('Attachments')) ?></span></legend>
+            <div class="field">
+                <label class="label" for="qr-attachments">
+                    <span><?= $block->escapeHtml(__('Photos or drawings')) ?></span>
+                </label>
+                <div class="control">
+                    <input type="file" id="qr-attachments" name="attachments[]" multiple
+                           accept=".jpg,.jpeg,.png,.webp,.pdf"/>
+                    <div class="note">
+                        <?= $block->escapeHtml(__(
+                            'Up to %1 files, max %2 MB each. Allowed: %3.',
+                            $block->getMaxAttachments(),
+                            $block->getMaxAttachmentSizeMb(),
+                            $block->getAllowedExtensions()
+                        )) ?>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+        <div class="actions-toolbar">
+            <div class="primary">
+                <button type="submit" class="action primary" id="qr-submit"
+                        <?= !$block->isEnabled() ? 'disabled="disabled"' : '' ?>>
+                    <span><?= $block->escapeHtml(__('Submit request')) ?></span>
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

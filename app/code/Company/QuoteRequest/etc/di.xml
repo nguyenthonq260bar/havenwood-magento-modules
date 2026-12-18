@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <preference for="Company\QuoteRequest\Api\QuoteRequestRepositoryInterface"
+                type="Company\QuoteRequest\Model\QuoteRequestRepository"/>
+    <preference for="Company\QuoteRequest\Api\QuotationRepositoryInterface"
+                type="Company\QuoteRequest\Model\QuotationRepository"/>
+
+    <!-- Admin grids data source -->
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="quoterequest_request_listing_data_source" xsi:type="string">Company\QuoteRequest\Model\ResourceModel\QuoteRequest\Grid\Collection</item>
+                <item name="quoterequest_quotation_listing_data_source" xsi:type="string">Company\QuoteRequest\Model\ResourceModel\Quotation\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Company\QuoteRequest\Model\ResourceModel\QuoteRequest\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">company_quote_request</argument>
+            <argument name="eventPrefix" xsi:type="string">company_quote_request_grid_collection</argument>
+            <argument name="eventObject" xsi:type="string">quote_request_grid_collection</argument>
+            <argument name="resourceModel" xsi:type="string">Company\QuoteRequest\Model\ResourceModel\QuoteRequest</argument>
+            <argument name="model" xsi:type="string">Magento\Framework\View\Element\UiComponent\DataProvider\Document</argument>
+        </arguments>
+    </type>
+
+    <type name="Company\QuoteRequest\Model\ResourceModel\Quotation\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">company_quote_request_quotation</argument>
+            <argument name="eventPrefix" xsi:type="string">company_quote_quotation_grid_collection</argument>
+            <argument name="eventObject" xsi:type="string">quote_quotation_grid_collection</argument>
+            <argument name="resourceModel" xsi:type="string">Company\QuoteRequest\Model\ResourceModel\Quotation</argument>
+            <argument name="model" xsi:type="string">Magento\Framework\View\Element\UiComponent\DataProvider\Document</argument>
+        </arguments>
+    </type>
+</config>

@@ -1,0 +1,33 @@
+<?php
+/**
+ * Request submitted page.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ */
+?>
+<div class="qr-block qr-success">
+    <h2><?= $block->escapeHtml(__('Thank you!')) ?></h2>
+    <p>
+        <?= $block->escapeHtml(__(
+            'Your quote request %1 has been received. Our team will contact you shortly.',
+            (string)$block->getData('request_number')
+        )) ?>
+    </p>
+    <?php if ((string)$block->getData('access_url') !== ''): ?>
+        <p>
+            <?= $block->escapeHtml(__('Keep this private link so you can follow your request, view the quotation and accept or reject it:')) ?>
+        </p>
+        <p class="qr-access-link">
+            <a href="<?= $block->escapeUrl((string)$block->getData('access_url')) ?>">
+                <?= $block->escapeHtml((string)$block->getData('access_url')) ?>
+            </a>
+        </p>
+    <?php endif; ?>
+    <div class="actions-toolbar">
+        <div class="primary">
+            <a class="action primary" href="<?= $block->escapeUrl($block->getUrl('')) ?>">
+                <span><?= $block->escapeHtml(__('Continue shopping')) ?></span>
+            </a>
+        </div>
+    </div>
+</div>

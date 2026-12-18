@@ -1,0 +1,40 @@
+<!--@subject Installation service update for order #{{var data.order_increment_id}} @-->
+<!--@vars
+{"var data.customer_name":"Customer Name",
+ "var data.order_increment_id":"Order Number",
+ "var data.status":"Booking Status",
+ "var data.installation_date":"Installation Date",
+ "var data.time_slot":"Time Slot",
+ "var data.installation_address":"Installation Address",
+ "var data.contact_phone":"Contact Phone",
+ "var data.admin_note":"Message"}
+@-->
+<p>Hello {{var data.customer_name}},</p>
+
+<p>
+    The installation request for your order <strong>#{{var data.order_increment_id}}</strong>
+    is now <strong>{{var data.status}}</strong>.
+</p>
+
+<table cellpadding="4" cellspacing="0" border="0">
+    <tr>
+        <td><strong>Installation date</strong></td>
+        <td>{{var data.installation_date}}</td>
+    </tr>
+    <tr>
+        <td><strong>Time slot</strong></td>
+        <td>{{var data.time_slot}}</td>
+    </tr>
+    <tr>
+        <td><strong>Address</strong></td>
+        <td>{{var data.installation_address}}</td>
+    </tr>
+    <tr>
+        <td><strong>Contact phone</strong></td>
+        <td>{{var data.contact_phone}}</td>
+    </tr>
+</table>
+
+<p>{{var data.admin_note}}</p>
+
+<p>Thank you for shopping with us.</p>

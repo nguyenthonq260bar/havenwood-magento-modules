@@ -1,0 +1,6 @@
+<!--@subject Quotation {{var data.quotation_number}} needs changes @-->
+{{template config_path="design/email/header_template"}}
+<p>Dear {{var data.customer_name}},</p>
+<p>We have noted that quotation <strong>{{var data.quotation_number}}</strong> for request {{var data.request_number}} does not meet your expectations. Our team will contact you to discuss an adjusted quotation.</p>
+<p>You can review the quotation using the private link from your quotation email.</p>
+{{template config_path="design/email/footer_template"}}

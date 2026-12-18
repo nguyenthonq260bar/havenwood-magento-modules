@@ -1,0 +1,6 @@
+<!--@subject Quotation {{var data.quotation_number}} accepted @-->
+{{template config_path="design/email/header_template"}}
+<p>Dear {{var data.customer_name}},</p>
+<p>Thank you for accepting quotation <strong>{{var data.quotation_number}}</strong> for request {{var data.request_number}}. Our team will contact you to confirm the next steps.</p>
+<p>You can review the accepted quotation using the private link from your quotation email.</p>
+{{template config_path="design/email/footer_template"}}

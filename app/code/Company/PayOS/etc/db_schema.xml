@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="company_payos_transaction" resource="default" engine="innodb"
+           comment="payOS payment transaction (one row per payment link attempt)">
+        <column xsi:type="int" name="transaction_id" unsigned="true" nullable="false" identity="true"
+                comment="Transaction ID"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="true"
+                comment="Magento order entity_id (NULL when order deleted, history kept)"/>
+        <column xsi:type="varchar" name="order_increment_id" nullable="false" length="50"
+                comment="Magento order increment_id"/>
+        <column xsi:type="bigint" name="order_code" unsigned="true" nullable="false"
+                comment="payOS orderCode (integer, unique per channel)"/>
+        <column xsi:type="varchar" name="payment_link_id" nullable="true" length="64"
+                comment="payOS paymentLinkId"/>
+        <column xsi:type="bigint" name="amount" unsigned="true" nullable="false"
+                comment="Amount sent to payOS (integer VND)"/>
+        <column xsi:type="varchar" name="currency" nullable="false" length="3" default="VND"
+                comment="Currency code"/>
+        <column xsi:type="text" name="checkout_url" nullable="true"
+                comment="payOS checkout URL"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="32" default="PENDING"
+                comment="Transaction status (PENDING/PAID/PROCESSING/CANCELLED)"/>
+        <column xsi:type="decimal" name="vnd_rate" scale="8" precision="20" nullable="true"
+                comment="VND per 1 order-currency unit used for this link (NULL/1 for VND orders)"/>
+        <column xsi:type="smallint" name="attempt" unsigned="true" nullable="false" default="1"
+                comment="Attempt number for this order"/>
+        <column xsi:type="varchar" name="last_result" nullable="true" length="64"
+                comment="Last webhook/reconciliation result code"/>
+        <column xsi:type="timestamp" name="last_result_at" nullable="true"
+                comment="When last result was recorded"/>
+        <column xsi:type="smallint" name="reconcile_attempts" unsigned="true" nullable="false" default="0"
+                comment="Number of API reconciliation attempts (throttling/backoff)"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP"
+                on_update="false" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="false" default="CURRENT_TIMESTAMP"
+                on_update="true" comment="Updated At"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="transaction_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="COMPANY_PAYOS_TRANSACTION_ORDER_CODE">
+            <column name="order_code"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="COMPANY_PAYOS_TRANSACTION_PAYMENT_LINK_ID">
+            <column name="payment_link_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="COMPANY_PAYOS_TRANSACTION_ORDER_ID_SALES_ORDER_ENTITY_ID"
+                    table="company_payos_transaction" column="order_id"
+                    referenceTable="sales_order" referenceColumn="entity_id" onDelete="SET NULL"/>
+        <index referenceId="COMPANY_PAYOS_TRANSACTION_ORDER_ID" indexType="btree">
+            <column name="order_id"/>
+        </index>
+        <index referenceId="COMPANY_PAYOS_TRANSACTION_STATUS" indexType="btree">
+            <column name="status"/>
+        </index>
+        <index referenceId="COMPANY_PAYOS_TRANSACTION_ORDER_INCREMENT_ID" indexType="btree">
+            <column name="order_increment_id"/>
+        </index>
+    </table>
+</schema>

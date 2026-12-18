@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <payment>
+            <payos>
+                <active>0</active>
+                <model>Company\PayOS\Model\Method\Payos</model>
+                <title>Pay with payOS</title>
+                <!-- Cần payment_action khác rỗng để Order\Payment::place() gọi initialize() -->
+                <payment_action>authorize</payment_action>
+                <order_status>pending_payment</order_status>
+                <allowspecific>0</allowspecific>
+                <group>payos_group</group>
+                <!-- Số VND cho 1 đơn vị tiền tệ của order (0 = chưa cấu hình; VND orders không cần) -->
+                <vnd_rate>0</vnd_rate>
+                <sort_order>20</sort_order>
+                <reconcile_enabled>1</reconcile_enabled>
+                <reconcile_batch_size>25</reconcile_batch_size>
+                <reconcile_max_attempts>10</reconcile_max_attempts>
+                <reconcile_min_age_minutes>2</reconcile_min_age_minutes>
+            </payos>
+        </payment>
+    </default>
+</config>

@@ -1,0 +1,45 @@
+<?php
+/** @var \Company\HomeContent\Block\Home $block */
+$title = $block->getHomeConfig('hero/title', 'Furniture for every room');
+$eyebrow = $block->getHomeConfig('hero/eyebrow', 'Havenwood');
+$text = $block->getHomeConfig('hero/text', 'Living room, bedroom, dining room, office and outdoor pieces — made with solid materials, honest proportions and room to live.');
+$cta1Label = $block->getHomeConfig('hero/cta1_label', 'Shop living room');
+$cta1Url = $block->getHomeConfig('hero/cta1_url', 'living-room.html');
+$cta2Label = $block->getHomeConfig('hero/cta2_label', 'Request a quote');
+$cta2Url = $block->getHomeConfig('hero/cta2_url', 'request-quote');
+$heroImage = $block->getHeroImageUrl();
+$url = static function (string $path) use ($block): string {
+    return preg_match('#^https?://#i', $path) ? $path : $block->getUrl($path);
+};
+?>
+<section class="hw-home hw-home-hero">
+    <div class="hw-home-hero__copy">
+        <p class="hw-home-hero__brand"><?= $block->escapeHtml($eyebrow) ?></p>
+        <h1 class="hw-home-hero__title"><?= $block->escapeHtml($title) ?></h1>
+        <p class="hw-home-hero__text"><?= $block->escapeHtml($text) ?></p>
+        <div class="hw-home-hero__actions">
+            <a class="hw-home-btn hw-home-btn--primary" href="<?= $block->escapeUrl($url($cta1Url)) ?>">
+                <?= $block->escapeHtml($cta1Label) ?>
+            </a>
+            <a class="hw-home-btn hw-home-btn--ghost" href="<?= $block->escapeUrl($url($cta2Url)) ?>">
+                <?= $block->escapeHtml($cta2Label) ?>
+            </a>
+        </div>
+    </div>
+
+    <div class="hw-home-hero__art" aria-hidden="true">
+        <span class="hw-home-hero__bar"></span>
+        <?php if ($heroImage): ?>
+            <img class="hw-home-hero__img" src="<?= $block->escapeUrl($heroImage) ?>" alt=""/>
+        <?php else: ?>
+            <span class="hw-home-hero__mono">H</span>
+        <?php endif; ?>
+        <ul class="hw-home-hero__index">
+            <li><span>01</span> Living Room</li>
+            <li><span>02</span> Bedroom</li>
+            <li><span>03</span> Dining Room</li>
+            <li><span>04</span> Office</li>
+            <li><span>05</span> Outdoor</li>
+        </ul>
+    </div>
+</section>

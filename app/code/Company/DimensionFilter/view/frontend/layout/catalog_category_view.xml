@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <!-- Đặt trong sidebar trái: category không còn filter phân cấp vẫn có cột trái,
+             tránh việc product grid nhảy sang sát mép trái ở cấp category thấp nhất. -->
+        <referenceContainer name="sidebar.main">
+            <block class="Company\DimensionFilter\Block\DimensionFilter"
+                   name="company.dimension.filter"
+                   template="Company_DimensionFilter::dimension-filter.phtml"
+                   cacheable="false"
+                   after="-"/>
+        </referenceContainer>
+    </body>
+</page>

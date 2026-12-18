@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+
+    <!-- Lớp bảo vệ cuối trước khi Quote -> Order -->
+    <event name="sales_model_service_quote_submit_before">
+        <observer name="company_installation_booking_validate_before_submit"
+                  instance="Company\InstallationBooking\Observer\ValidateBeforeSubmit"/>
+    </event>
+
+    <!-- Tạo Booking sau khi Order đã có ID -->
+    <event name="sales_model_service_quote_submit_success">
+        <observer name="company_installation_booking_create_after_order"
+                  instance="Company\InstallationBooking\Observer\CreateBookingAfterOrder"/>
+    </event>
+
+    <!-- Đồng bộ khi Order bị hủy -->
+    <event name="order_cancel_after">
+        <observer name="company_installation_booking_cancel_on_order_cancel"
+                  instance="Company\InstallationBooking\Observer\CancelBookingOnOrderCancel"/>
+    </event>
+
+    <!-- Guest login giữa checkout: quote bị merge -->
+    <event name="sales_quote_merge_after">
+        <observer name="company_installation_booking_merge_quote_data"
+                  instance="Company\InstallationBooking\Observer\MergeQuoteData"/>
+    </event>
+</config>

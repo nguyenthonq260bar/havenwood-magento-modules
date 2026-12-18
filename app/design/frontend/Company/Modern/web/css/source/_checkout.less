@@ -1,0 +1,318 @@
+//
+//  Company/Modern — checkout shipping + payment
+//  Style only; Magento checkout JS/flow stays native.
+//  _____________________________________________
+
+body.checkout-index-index {
+    background: @hw-soft;
+
+    .page-main {
+        box-sizing: border-box;
+        max-width: 1320px;
+        padding: 32px 24px 64px;
+        background: transparent;
+    }
+
+    .checkout-container {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 380px;
+        gap: 32px;
+        align-items: start;
+        margin: 0;
+    }
+
+    .opc-wrapper,
+    .opc-summary-wrapper {
+        float: none !important;
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .opc-progress-bar,
+    .opc-estimated-wrapper {
+        grid-column: 1 / -1;
+    }
+
+    .opc-wrapper {
+        grid-column: 1;
+    }
+
+    .opc-summary-wrapper {
+        grid-column: 2;
+        position: sticky;
+        top: 24px;
+    }
+
+    // Hidden agreement modals otherwise extend the mobile scroll width.
+    .modals-wrapper .modal-popup:not(._show),
+    .modals-wrapper .modal-slide:not(._show),
+    .authentication-dropdown:not(._show) {
+        display: none;
+    }
+
+    // Steps
+    .opc-progress-bar {
+        display: flex;
+        gap: 0;
+        margin: 0 0 28px;
+        padding: 14px 20px;
+        border: 1px solid @hw-line;
+        background: @hw-white;
+        list-style: none;
+    }
+
+    .opc-progress-bar-item {
+        flex: 1 1 0;
+        margin: 0;
+        padding: 0 0 10px 20px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+
+        &:first-child {
+            padding-left: 0;
+        }
+
+        &:before,
+        > span:before,
+        > span:after {
+            display: none !important;
+            content: none !important;
+        }
+
+        > span {
+            display: block;
+            padding: 0;
+            color: @hw-text-2;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        &._active {
+            border-bottom-color: @hw-coral;
+        }
+
+        &._active > span {
+            color: @hw-text;
+        }
+    }
+
+    .opc-wrapper .step-title {
+        margin: 0 0 18px;
+        padding: 0 0 14px;
+        border-bottom: 1px solid @hw-line;
+        color: @hw-text;
+        font-family: @hw-font-display;
+        font-size: 30px;
+        font-weight: 400;
+        letter-spacing: -.02em;
+        line-height: 1.1;
+    }
+
+    .opc-wrapper .step-content {
+        margin: 0 0 24px;
+        padding: 28px;
+        border: 1px solid @hw-line;
+        background: @hw-white;
+    }
+
+    // Fields
+    .opc-wrapper .field {
+        margin-bottom: 18px;
+
+        > .label {
+            margin-bottom: 6px;
+            color: @hw-text;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        .control {
+            input.input-text,
+            select,
+            textarea {
+                min-height: 46px;
+                padding: 0 14px;
+                border: 1px solid @hw-line;
+                border-radius: @hw-radius;
+                background: @hw-white;
+                color: @hw-text;
+                font-family: @hw-font-sans;
+                font-size: 14px;
+            }
+
+            input.input-text:focus,
+            select:focus,
+            textarea:focus {
+                border-color: @hw-coral;
+                box-shadow: 0 0 0 2px fade(@hw-coral, 18%);
+            }
+        }
+    }
+
+    .opc-wrapper .fieldset > .legend,
+    .opc-wrapper .form-login .legend {
+        margin-bottom: 18px;
+        color: @hw-text;
+        font-family: @hw-font-display;
+        font-size: 20px;
+        font-weight: 400;
+    }
+
+    .opc-wrapper .form-login,
+    .opc-wrapper .form-shipping-address,
+    .opc-wrapper .form-payment {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    .opc-wrapper .actions-toolbar {
+        margin-top: 22px;
+
+        .primary {
+            float: none;
+
+            .action {
+                min-height: 46px;
+                padding: 0 24px;
+                border: 0;
+                border-radius: @hw-radius;
+                background: @hw-coral;
+                color: @hw-charcoal-dark;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: .08em;
+                text-transform: uppercase;
+
+                &:hover {
+                    background: @hw-charcoal;
+                    color: @hw-white;
+                }
+            }
+        }
+    }
+
+    // Shipping methods
+    .checkout-shipping-method {
+        .step-title {
+            margin-bottom: 16px;
+        }
+
+        .actions-toolbar {
+            margin-top: 12px;
+        }
+    }
+
+    .checkout-shipping-method .methods-shipping {
+        margin: 0;
+    }
+
+    // Payment methods
+    .opc-payment .payment-method {
+        margin: 0 0 10px;
+        border: 1px solid @hw-line;
+        background: @hw-white;
+    }
+
+    .opc-payment .payment-method._active {
+        border-color: @hw-coral;
+        box-shadow: inset 3px 0 0 @hw-coral;
+    }
+
+    .opc-payment .payment-method-title {
+        padding: 16px 18px;
+    }
+
+    .opc-payment .payment-method-content {
+        padding: 0 18px 18px;
+    }
+
+    // Order summary
+    .opc-block-summary {
+        margin: 0;
+        padding: 24px;
+        border: 1px solid @hw-line;
+        background: @hw-white;
+    }
+
+    .opc-block-summary > .title {
+        margin: 0 0 18px;
+        padding: 0;
+        border: 0;
+        color: @hw-text;
+        font-family: @hw-font-display;
+        font-size: 24px;
+        font-weight: 400;
+        letter-spacing: -.02em;
+    }
+
+    .opc-block-summary .table-totals {
+        margin: 0;
+    }
+
+    .opc-block-summary .table-totals .mark,
+    .opc-block-summary .table-totals .amount {
+        font-size: 13px;
+    }
+
+    .opc-block-summary .table-totals .grand.totals .mark,
+    .opc-block-summary .table-totals .grand.totals .amount {
+        padding-top: 14px;
+        border-top: 1px solid @hw-line;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    // Mobile
+    @media (max-width: 1024px) {
+        .checkout-container {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .opc-wrapper,
+        .opc-summary-wrapper {
+            grid-column: 1 / -1;
+        }
+
+        .opc-summary-wrapper {
+            display: none !important;
+            position: static;
+            order: -1;
+        }
+
+        .opc-summary-wrapper,
+        .opc-summary-wrapper .modal-inner-wrap,
+        .opc-summary-wrapper .opc-block-summary {
+            position: static !important;
+            width: auto !important;
+            max-width: none !important;
+            margin: 0 !important;
+            visibility: visible !important;
+            transform: none !important;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .page-main {
+            padding: 20px 16px 40px;
+        }
+
+        .opc-wrapper .step-content {
+            padding: 20px 16px;
+        }
+
+        .opc-progress-bar {
+            margin-bottom: 20px;
+            padding: 12px 14px;
+        }
+
+        .opc-progress-bar-item {
+            padding-left: 12px;
+        }
+    }
+}

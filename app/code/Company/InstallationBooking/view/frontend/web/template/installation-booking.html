@@ -1,0 +1,64 @@
+<div class="checkout-installation-booking" data-bind="visible: isVisible, css: {'_disabled': isSaving()}">
+    <div class="step-title" data-bind="i18n: 'Installation Service'"></div>
+
+    <p class="note" data-bind="i18n: 'Choose a preferred installation date and time slot. We will contact you to confirm.'"></p>
+
+    <fieldset class="fieldset">
+        <div class="field _required">
+            <label class="label" for="installation-date">
+                <span data-bind="i18n: 'Installation Date'"></span>
+            </label>
+            <div class="control">
+                <input type="date"
+                       id="installation-date"
+                       name="installation_date"
+                       class="input-text"
+                       data-bind="value: date, attr: {min: minDate}, event: {change: save}"/>
+            </div>
+        </div>
+
+        <div class="field _required">
+            <label class="label" for="installation-slot">
+                <span data-bind="i18n: 'Time Slot'"></span>
+            </label>
+            <div class="control">
+                <select id="installation-slot"
+                        name="time_slot"
+                        class="select"
+                        data-bind="options: slots,
+                                   optionsCaption: 'Select a time slot',
+                                   value: slot,
+                                   event: {change: save}"></select>
+            </div>
+        </div>
+
+        <div class="field _required">
+            <label class="label" for="installation-phone">
+                <span data-bind="i18n: 'Contact Phone'"></span>
+            </label>
+            <div class="control">
+                <input type="text"
+                       id="installation-phone"
+                       name="contact_phone"
+                       class="input-text"
+                       data-bind="value: phone, event: {change: save}"/>
+            </div>
+        </div>
+
+        <div class="field">
+            <label class="label" for="installation-note">
+                <span data-bind="i18n: 'Note'"></span>
+            </label>
+            <div class="control">
+                <textarea id="installation-note"
+                          name="note"
+                          class="input-text"
+                          rows="2"
+                          data-bind="value: note, event: {change: save}"></textarea>
+            </div>
+        </div>
+
+        <div class="message error" data-bind="visible: errorMessage, text: errorMessage"></div>
+        <div class="message success" data-bind="visible: successMessage, text: successMessage"></div>
+    </fieldset>
+</div>

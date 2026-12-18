@@ -1,0 +1,114 @@
+<?php
+/** @var \Magento\LayeredNavigation\Block\Navigation\FilterRenderer $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Magento\Framework\Locale\LocaleFormatter $localeFormatter */
+/** @var \Magento\LayeredNavigation\ViewModel\Layer\Filter $viewModel */
+$viewModel = $block->getData('product_layer_view_model');
+
+//  Chỉ filter price mới render slider. Không đoán qua URL vì mọi filter
+//  đều giữ nguyên query string (price=...) khi filter giá đang bật.
+$filterModel = null;
+foreach ($filterItems as $filterItem) {
+    $filterModel = $filterItem->getFilter();
+    if ($filterModel) {
+        break;
+    }
+}
+$isPrice = $filterModel && $filterModel->getRequestVar() === 'price';
+
+$ranges = [];
+if ($isPrice) {
+    foreach ($filterItems as $filterItem) {
+        if (preg_match('/[?&]price=([0-9.]+)-([0-9.]*)/', (string) $filterItem->getUrl(), $m)) {
+            $ranges[] = [(float) $m[1], $m[2] === '' ? null : (float) $m[2]];
+        }
+    }
+}
+?>
+<?php if ($isPrice): ?>
+    <?php
+        $floor = 0;
+        $ceil = 0;
+        foreach ($ranges as $range) {
+            $floor = $floor === 0 ? $range[0] : min($floor, $range[0]);
+            if ($range[1] !== null) {
+                $ceil = max($ceil, $range[1]);
+            }
+        }
+        if ($ceil <= $floor) {
+            $ceil = $floor + 100;
+        }
+        $step = max(1, (int) round(($ceil - $floor) / 50));
+        $priceBlock = $block->getLayout()->getBlock('hw.price');
+        $currencySymbol = $priceBlock ? (string) $priceBlock->getCurrencySymbol() : '';
+        $current = (string) $block->getRequest()->getParam('price');
+        $lo = $floor;
+        $hi = $ceil;
+        if (preg_match('/^([0-9.]+)-([0-9.]*)$/', $current, $cm)) {
+            $lo = max($floor, (float) $cm[1]);
+            $hi = $cm[2] === '' ? $ceil : min($ceil, (float) $cm[2]);
+        }
+        $range = max(1, $ceil - $floor);
+        $loPct = max(0, min(100, (($lo - $floor) / $range) * 100));
+        $hiPct = max(0, min(100, (($hi - $floor) / $range) * 100));
+        $fmt = static function ($value) use ($priceBlock) {
+            if ($priceBlock) {
+                return $priceBlock->format((float) $value);
+            }
+
+            return number_format((float) $value);
+        };
+    ?>
+    <div class="hw-price-slider" data-hw-price-slider
+         data-mage-init='{"js/price-slider":{}}'
+         data-min="<?= (int) $floor ?>" data-max="<?= (int) $ceil ?>"
+         data-step="<?= (int) $step ?>" data-currency-symbol="<?= $escaper->escapeHtmlAttr($currencySymbol) ?>"
+         style="--hw-min: <?= (float) $loPct ?>%; --hw-max: <?= (float) $hiPct ?>%;">
+        <div class="hw-price-slider__head">
+            <div class="hw-price-slider__values">
+                <output data-hw-price-min><?= $escaper->escapeHtml($fmt($lo)) ?></output>
+                <span class="hw-price-slider__dash">–</span>
+                <output data-hw-price-max><?= $escaper->escapeHtml($fmt($hi)) ?></output>
+            </div>
+            <button type="button" class="hw-price-slider__apply" data-hw-price-apply>
+                <?= $escaper->escapeHtml(__('Apply')) ?>
+            </button>
+        </div>
+        <div class="hw-price-slider__track">
+            <input type="range" class="hw-price-slider__input" data-hw-price-range="min"
+                   min="<?= (int) $floor ?>" max="<?= (int) $ceil ?>" step="<?= (int) $step ?>"
+                   value="<?= (int) $lo ?>" aria-label="<?= $escaper->escapeHtmlAttr(__('Minimum price')) ?>"/>
+            <input type="range" class="hw-price-slider__input" data-hw-price-range="max"
+                   min="<?= (int) $floor ?>" max="<?= (int) $ceil ?>" step="<?= (int) $step ?>"
+                   value="<?= (int) $hi ?>" aria-label="<?= $escaper->escapeHtmlAttr(__('Maximum price')) ?>"/>
+        </div>
+    </div>
+
+<?php else: ?>
+    <ol class="items">
+        <?php foreach ($filterItems as $filterItem): ?>
+            <?php
+                $label = $filterItem->getLabel();
+                if (strpos($label, '₫') !== false || strpos($label, '$') !== false) {
+                    $label = preg_replace('/(\d)\.00/', '$1', $label);
+                    $label = preg_replace('/\s+-\s+/', ' – ', $label);
+                }
+            ?>
+            <li class="item">
+                <?php if ($filterItem->getCount() > 0): ?>
+                    <a href="<?= $escaper->escapeUrl($filterItem->getUrl()) ?>" rel="nofollow">
+                        <span class="filter-label"><?= /* @noEscape */ $label ?></span>
+                        <?php if ($viewModel->shouldDisplayProductCountOnLayer()): ?>
+                            <span class="count"><?= /* @noEscape */ $localeFormatter->formatNumber((int) $filterItem->getCount()) ?></span>
+                        <?php endif; ?>
+                    </a>
+                <?php else: ?>
+                    <span class="filter-label"><?= /* @noEscape */ $label ?></span>
+                    <?php if ($viewModel->shouldDisplayProductCountOnLayer()): ?>
+                        <span class="count"><?= /* @noEscape */ $localeFormatter->formatNumber((int) $filterItem->getCount()) ?></span>
+                    <?php endif; ?>
+                <?php endif; ?>
+            </li>
+        <?php endforeach ?>
+    </ol>
+<?php endif; ?>

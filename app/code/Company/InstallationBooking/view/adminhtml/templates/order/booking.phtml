@@ -1,0 +1,47 @@
+<?php
+/**
+ * Admin order view: installation booking summary.
+ *
+ * @var \Company\InstallationBooking\Block\Adminhtml\Order\Booking $block
+ */
+$booking = $block->getBooking();
+?>
+<?php if ($booking): ?>
+<div class="admin__page-section">
+    <div class="admin__page-section-title">
+        <span class="title"><?= $block->escapeHtml(__('Installation Service')) ?></span>
+    </div>
+    <div class="admin__page-section-content">
+        <table class="admin__table-secondary">
+            <tr>
+                <th><?= $block->escapeHtml(__('Booking')) ?></th>
+                <td>
+                    <a href="<?= $block->escapeUrl($block->getBookingUrl()) ?>">
+                        #<?= (int)$booking->getId() ?>
+                    </a>
+                </td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Status')) ?></th>
+                <td><strong><?= $block->escapeHtml($block->getStatusLabel()) ?></strong></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Requested Date')) ?></th>
+                <td><?= $block->escapeHtml((string)$booking->getData('installation_date') ?: __('To be confirmed')) ?></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Time Slot')) ?></th>
+                <td><?= $block->escapeHtml((string)$booking->getData('time_slot') ?: __('To be confirmed')) ?></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Contact Phone')) ?></th>
+                <td><?= $block->escapeHtml((string)$booking->getData('contact_phone')) ?></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Installation Address')) ?></th>
+                <td><?= nl2br($block->escapeHtml((string)$booking->getData('installation_address'))) ?></td>
+            </tr>
+        </table>
+    </div>
+</div>
+<?php endif; ?>

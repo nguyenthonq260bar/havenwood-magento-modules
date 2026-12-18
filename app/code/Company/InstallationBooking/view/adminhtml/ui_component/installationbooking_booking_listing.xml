@@ -1,0 +1,124 @@
+<?xml version="1.0"?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">installationbooking_booking_listing.installationbooking_booking_listing_data_source</item>
+        </item>
+    </argument>
+    <settings>
+        <spinner>installationbooking_booking_columns</spinner>
+        <deps>
+            <dep>installationbooking_booking_listing.installationbooking_booking_listing_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="installationbooking_booking_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">booking_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>Company_InstallationBooking::booking</aclResource>
+        <dataProvider class="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider"
+                      name="installationbooking_booking_listing_data_source">
+            <settings>
+                <requestFieldName>booking_id</requestFieldName>
+                <primaryFieldName>booking_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filters name="listing_filters">
+            <filterSelect name="status" provider="${ $.parentName }">
+                <settings>
+                    <options class="Company\InstallationBooking\Model\Source\Status"/>
+                    <caption translate="true">All Statuses</caption>
+                    <label translate="true">Status</label>
+                    <dataScope>status</dataScope>
+                </settings>
+            </filterSelect>
+            <filterInput name="order_increment_id" provider="${ $.parentName }">
+                <settings>
+                    <label translate="true">Order #</label>
+                    <dataScope>order_increment_id</dataScope>
+                </settings>
+            </filterInput>
+            <filterInput name="contact_phone" provider="${ $.parentName }">
+                <settings>
+                    <label translate="true">Contact Phone</label>
+                    <dataScope>contact_phone</dataScope>
+                </settings>
+            </filterInput>
+        </filters>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+    <columns name="installationbooking_booking_columns">
+        <column name="booking_id">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Booking ID</label>
+                <sorting>asc</sorting>
+            </settings>
+        </column>
+        <column name="order_increment_id">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Order #</label>
+            </settings>
+        </column>
+        <column name="customer_name">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Customer Name</label>
+            </settings>
+        </column>
+        <column name="installation_date" class="Magento\Ui\Component\Listing\Columns\Date"
+                component="Magento_Ui/js/grid/columns/date">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Installation Date</label>
+            </settings>
+        </column>
+        <column name="time_slot">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Time Slot</label>
+            </settings>
+        </column>
+        <column name="contact_phone">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Contact Phone</label>
+            </settings>
+        </column>
+        <column name="status" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Status</label>
+                <options class="Company\InstallationBooking\Model\Source\Status"/>
+            </settings>
+        </column>
+        <column name="created_at" class="Magento\Ui\Component\Listing\Columns\Date"
+                component="Magento_Ui/js/grid/columns/date">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Created At</label>
+            </settings>
+        </column>
+        <actionsColumn name="actions" class="Company\InstallationBooking\Ui\Component\Listing\Columns\Actions">
+            <settings>
+                <indexField>booking_id</indexField>
+                <label translate="true">Action</label>
+            </settings>
+        </actionsColumn>
+    </columns>
+</listing>

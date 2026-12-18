@@ -1,0 +1,75 @@
+<?php
+/**
+ * Default (minimal) UI — dùng để kiểm thử trên Luma.
+ * Theme Company/Modern chỉ cần override template này, KHÔNG cần sửa logic lọc
+ * (logic nằm ở Plugin\LayerPlugin + Block\DimensionFilter).
+ *
+ * @var \Company\DimensionFilter\Block\DimensionFilter $block
+ */
+
+$fields = [
+    'max_width' => __('Maximum Width (cm)'),
+    'max_depth' => __('Maximum Depth (cm)'),
+    'max_height' => __('Maximum Height (cm)'),
+];
+?>
+<div class="block dimension-filter" data-role="dimension-filter">
+    <div class="block-title">
+        <strong><?= $block->escapeHtml(__('Filter by Size')) ?></strong>
+    </div>
+
+    <form class="form dimension-filter-form"
+          method="get"
+          action="<?= $block->escapeUrl($block->getFormAction()) ?>"
+          data-role="dimension-filter-form">
+
+        <?php /* giữ lại các filter native / sort hiện có */ ?>
+        <?php foreach ($block->getPreservedParams() as $name => $value): ?>
+            <?php if (is_array($value)): ?>
+                <?php foreach ($value as $item): ?>
+                    <?php if (is_scalar($item)): ?>
+                        <input type="hidden"
+                               name="<?= $block->escapeHtmlAttr($name) ?>[]"
+                               value="<?= $block->escapeHtmlAttr((string)$item) ?>"/>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            <?php elseif (is_scalar($value)): ?>
+                <input type="hidden"
+                       name="<?= $block->escapeHtmlAttr((string)$name) ?>"
+                       value="<?= $block->escapeHtmlAttr((string)$value) ?>"/>
+            <?php endif; ?>
+        <?php endforeach; ?>
+
+        <fieldset class="fieldset">
+            <?php foreach ($fields as $param => $label): ?>
+                <div class="field <?= $block->escapeHtmlAttr($param) ?>">
+                    <label class="label" for="<?= $block->escapeHtmlAttr($param) ?>">
+                        <span><?= $block->escapeHtml($label) ?></span>
+                    </label>
+                    <div class="control">
+                        <input type="number"
+                               id="<?= $block->escapeHtmlAttr($param) ?>"
+                               name="<?= $block->escapeHtmlAttr($param) ?>"
+                               class="input-text"
+                               min="1"
+                               step="1"
+                               inputmode="numeric"
+                               value="<?= $block->escapeHtmlAttr($block->getValue($param)) ?>"/>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </fieldset>
+
+        <div class="actions-toolbar">
+            <button type="submit" class="action primary" data-role="apply">
+                <span><?= $block->escapeHtml(__('Apply Filters')) ?></span>
+            </button>
+
+            <?php if ($block->isActive()): ?>
+                <a class="action secondary" href="<?= $block->escapeUrl($block->getClearUrl()) ?>" data-role="clear">
+                    <span><?= $block->escapeHtml(__('Clear Filters')) ?></span>
+                </a>
+            <?php endif; ?>
+        </div>
+    </form>
+</div>

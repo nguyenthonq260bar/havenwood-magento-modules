@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <preference for="Company\InstallationBooking\Api\BookingRepositoryInterface"
+                type="Company\InstallationBooking\Model\BookingRepository"/>
+
+    <!-- Validate ngay khi lưu Shipping Information (guest + customer) -->
+    <type name="Magento\Checkout\Model\ShippingInformationManagement">
+        <plugin name="company_installation_booking_shipping_validation"
+                type="Company\InstallationBooking\Plugin\ShippingInformationManagementPlugin"
+                sortOrder="10"/>
+    </type>
+
+    <!-- Bỏ dữ liệu lịch tạm khi quote không còn sản phẩm INSTALL -->
+    <type name="Magento\Quote\Model\Quote">
+        <plugin name="company_installation_booking_quote_cleanup"
+                type="Company\InstallationBooking\Plugin\QuotePlugin"
+                sortOrder="10"/>
+    </type>
+
+    <!-- Admin grid data source -->
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="installationbooking_booking_listing_data_source" xsi:type="string">Company\InstallationBooking\Model\ResourceModel\Booking\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- Grid collection: DI luôn truyền tham số nên phải khai báo tường minh -->
+    <type name="Company\InstallationBooking\Model\ResourceModel\Booking\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">company_installation_booking</argument>
+            <argument name="eventPrefix" xsi:type="string">company_installation_booking_grid_collection</argument>
+            <argument name="eventObject" xsi:type="string">booking_grid_collection</argument>
+            <argument name="resourceModel" xsi:type="string">Company\InstallationBooking\Model\ResourceModel\Booking</argument>
+            <argument name="model" xsi:type="string">Magento\Framework\View\Element\UiComponent\DataProvider\Document</argument>
+        </arguments>
+    </type>
+</config>

@@ -1,0 +1,16 @@
+<?php
+/** @var \Magento\Theme\Block\Html\Header\Logo $block */
+$logoSrc = (string) $block->getViewFileUrl('images/logo.png');
+$logoAlt = (string) $block->getLogoAlt();
+?>
+<a class="hw-brand" href="<?= $block->escapeUrl($block->getUrl('')) ?>"
+   title="<?= $block->escapeHtmlAttr($logoAlt ?: __('Home')) ?>">
+    <?php if ($logoSrc): ?>
+        <img class="hw-brand__img"
+             src="<?= $block->escapeUrl($logoSrc) ?>"
+             alt="<?= $block->escapeHtmlAttr($logoAlt ?: __('Logo')) ?>"
+             width="190" height="44"/>
+    <?php else: ?>
+        <span class="hw-brand__word"><?= $block->escapeHtml($logoAlt ?: __('Modern')) ?></span>
+    <?php endif; ?>
+</a>

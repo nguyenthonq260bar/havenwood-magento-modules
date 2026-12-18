@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Checkout\Controller\Onepage\Success">
+        <plugin name="company_payos_success_redirect"
+                type="Company\PayOS\Plugin\Checkout\SuccessPlugin"
+                sortOrder="10"/>
+    </type>
+    <type name="Magento\PageCache\Model\Layout\LayoutPlugin">
+        <plugin name="company_payos_disable_cache"
+                type="Company\PayOS\Plugin\PageCache\DisableCachePlugin"
+                sortOrder="100"/>
+    </type>
+</config>

@@ -1,0 +1,30 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+$accountUrl = $block->getUrl('customer/account');
+?>
+<header class="hw-header">
+    <?= $block->getChildHtml('skip_to_content') ?>
+
+    <div class="hw-header__inner">
+        <div class="hw-header__brand">
+            <?= $block->getChildHtml('logo') ?>
+        </div>
+
+        <nav class="hw-header__nav" aria-label="<?= $block->escapeHtmlAttr(__('Main navigation')) ?>">
+            <?= $block->getChildHtml('hw.nav') ?>
+        </nav>
+
+        <div class="hw-header__actions">
+            <?= $block->getChildHtml('hw.search') ?>
+            <a class="hw-icon-link" href="<?= $block->escapeUrl($accountUrl) ?>"
+               aria-label="<?= $block->escapeHtmlAttr(__('My account')) ?>">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M4 21c.7-3.7 3.8-6 8-6s7.3 2.3 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+            </a>
+            <?= $block->getChildHtml('hw.logout') ?>
+            <?= $block->getChildHtml('minicart') ?>
+        </div>
+    </div>
+</header>

@@ -1,0 +1,149 @@
+<?php
+/**
+ * Printable quotation document (HTML print / save as PDF).
+ *
+ * @var \Company\QuoteRequest\Block\QuotationDocument $block
+ */
+$quotation = $block->getQuotation();
+$request = $block->getQuoteRequest();
+$store = $block->getStoreInfo();
+?>
+<?php if (!$quotation || !$request): ?>
+    <div class="message error">
+        <span><?= $block->escapeHtml(__('The quotation could not be found.')) ?></span>
+    </div>
+<?php else: ?>
+<div class="qr-document">
+    <div class="qr-doc-header">
+        <div>
+            <h1><?= $block->escapeHtml($store['name']) ?></h1>
+            <p>
+                <?php if ($store['address'] !== ''): ?>
+                    <?= $block->escapeHtml($store['address']) ?><br/>
+                <?php endif; ?>
+                <?php if ($store['phone'] !== ''): ?>
+                    <?= $block->escapeHtml(__('Phone')) ?>: <?= $block->escapeHtml($store['phone']) ?><br/>
+                <?php endif; ?>
+                <?php if ($store['email'] !== ''): ?>
+                    <?= $block->escapeHtml($store['email']) ?>
+                <?php endif; ?>
+            </p>
+        </div>
+        <div class="qr-doc-meta">
+            <h2><?= $block->escapeHtml(__('QUOTATION')) ?></h2>
+            <p>
+                <?= $block->escapeHtml(__('No.')) ?>: <?= $block->escapeHtml((string)$quotation->getData('quotation_number')) ?><br/>
+                <?= $block->escapeHtml(__('Version')) ?>: <?= (int)$quotation->getData('version') ?><br/>
+                <?= $block->escapeHtml(__('Date')) ?>: <?= $block->escapeHtml((string)$quotation->getData('created_at')) ?><br/>
+                <?= $block->escapeHtml(__('Valid until')) ?>: <?= $block->escapeHtml((string)$quotation->getData('valid_until')) ?>
+            </p>
+        </div>
+    </div>
+
+    <div class="qr-doc-customer">
+        <h3><?= $block->escapeHtml(__('Customer')) ?></h3>
+        <p>
+            <?= $block->escapeHtml((string)$request->getData('customer_name')) ?><br/>
+            <?= $block->escapeHtml((string)$request->getData('customer_email')) ?>
+            <?php if ((string)$request->getData('customer_phone') !== ''): ?>
+                <br/><?= $block->escapeHtml((string)$request->getData('customer_phone')) ?>
+            <?php endif; ?>
+        </p>
+        <h3><?= $block->escapeHtml(__('Quote request')) ?></h3>
+        <p><?= $block->escapeHtml((string)$request->getData('request_number')) ?></p>
+    </div>
+
+    <table class="qr-doc-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th><?= $block->escapeHtml(__('Description')) ?></th>
+                <th><?= $block->escapeHtml(__('Qty')) ?></th>
+                <th><?= $block->escapeHtml(__('Unit price')) ?></th>
+                <th><?= $block->escapeHtml(__('Discount')) ?></th>
+                <th><?= $block->escapeHtml(__('Tax')) ?></th>
+                <th><?= $block->escapeHtml(__('Total')) ?></th>
+            </tr>
+        </thead>
+        <tbody>
+        <?php $index = 1; ?>
+        <?php foreach ($block->getItems() as $line): ?>
+            <tr>
+                <td><?= $index++ ?></td>
+                <td>
+                    <strong><?= $block->escapeHtml((string)$line->getData('name')) ?></strong>
+                    <?php if ((string)$line->getData('description') !== ''): ?>
+                        <br/><small><?= $block->escapeHtml((string)$line->getData('description')) ?></small>
+                    <?php endif; ?>
+                </td>
+                <td><?= (float)$line->getData('qty') ?></td>
+                <td><?= $block->escapeHtml($block->formatMoney($line->getData('unit_price'))) ?></td>
+                <td><?= $block->escapeHtml($block->formatMoney($line->getData('discount_amount'))) ?></td>
+                <td><?= $block->escapeHtml($block->formatMoney($line->getData('tax_amount'))) ?>
+                    (<?= (float)$line->getData('tax_rate') ?>%)
+                </td>
+                <td><?= $block->escapeHtml($block->formatMoney($line->getData('row_total'))) ?></td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="6" class="qr-right"><?= $block->escapeHtml(__('Subtotal')) ?></td>
+                <td><?= $block->escapeHtml($block->formatMoney($quotation->getData('subtotal'))) ?></td>
+            </tr>
+            <tr>
+                <td colspan="6" class="qr-right"><?= $block->escapeHtml(__('Discount')) ?></td>
+                <td>-<?= $block->escapeHtml($block->formatMoney($quotation->getData('discount_amount'))) ?></td>
+            </tr>
+            <tr>
+                <td colspan="6" class="qr-right"><?= $block->escapeHtml(__('Tax')) ?></td>
+                <td><?= $block->escapeHtml($block->formatMoney($quotation->getData('tax_amount'))) ?></td>
+            </tr>
+            <tr>
+                <td colspan="6" class="qr-right"><?= $block->escapeHtml(__('Shipping')) ?></td>
+                <td><?= $block->escapeHtml($block->formatMoney($quotation->getData('shipping_fee'))) ?></td>
+            </tr>
+            <tr>
+                <td colspan="6" class="qr-right"><?= $block->escapeHtml(__('Installation')) ?></td>
+                <td><?= $block->escapeHtml($block->formatMoney($quotation->getData('installation_fee'))) ?></td>
+            </tr>
+            <tr class="qr-doc-grand">
+                <td colspan="6" class="qr-right"><?= $block->escapeHtml(__('Grand total')) ?></td>
+                <td><?= $block->escapeHtml($block->formatMoney($quotation->getData('grand_total'))) ?></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="qr-doc-terms">
+        <?php if ((string)$quotation->getData('payment_terms') !== ''): ?>
+            <h3><?= $block->escapeHtml(__('Payment terms')) ?></h3>
+            <p><?= nl2br($block->escapeHtml((string)$quotation->getData('payment_terms'))) ?></p>
+        <?php endif; ?>
+        <?php if ((string)$quotation->getData('warranty_terms') !== ''): ?>
+            <h3><?= $block->escapeHtml(__('Warranty')) ?></h3>
+            <p><?= nl2br($block->escapeHtml((string)$quotation->getData('warranty_terms'))) ?></p>
+        <?php endif; ?>
+        <?php if ((string)$quotation->getData('included_services') !== ''): ?>
+            <h3><?= $block->escapeHtml(__('Included services')) ?></h3>
+            <p><?= nl2br($block->escapeHtml((string)$quotation->getData('included_services'))) ?></p>
+        <?php endif; ?>
+        <?php if ((string)$quotation->getData('excluded_services') !== ''): ?>
+            <h3><?= $block->escapeHtml(__('Excluded services')) ?></h3>
+            <p><?= nl2br($block->escapeHtml((string)$quotation->getData('excluded_services'))) ?></p>
+        <?php endif; ?>
+        <p class="qr-doc-footnote">
+            <?= $block->escapeHtml(__('This quotation is valid until the date stated above.')) ?>
+        </p>
+    </div>
+
+    <div class="qr-doc-actions">
+        <button type="button" class="action primary" onclick="window.print()">
+            <span><?= $block->escapeHtml(__('Print / Save as PDF')) ?></span>
+        </button>
+        <a class="action secondary"
+           href="<?= $block->escapeUrl($block->getUrl('quoterequest/guest/view', ['token' => (string)$block->getRequest()->getParam('token', '')])) ?>">
+            <span><?= $block->escapeHtml(__('Back to my request')) ?></span>
+        </a>
+    </div>
+</div>
+<?php endif; ?>

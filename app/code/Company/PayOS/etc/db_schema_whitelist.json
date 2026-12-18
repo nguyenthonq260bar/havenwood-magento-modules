@@ -1,0 +1,33 @@
+{
+    "company_payos_transaction": {
+        "column": {
+            "transaction_id": true,
+            "order_id": true,
+            "order_increment_id": true,
+            "order_code": true,
+            "payment_link_id": true,
+            "amount": true,
+            "currency": true,
+            "checkout_url": true,
+            "status": true,
+            "attempt": true,
+            "created_at": true,
+            "updated_at": true,
+            "last_result": true,
+            "last_result_at": true,
+            "reconcile_attempts": true,
+            "vnd_rate": true
+        },
+        "index": {
+            "COMPANY_PAYOS_TRANSACTION_ORDER_ID": true,
+            "COMPANY_PAYOS_TRANSACTION_STATUS": true,
+            "COMPANY_PAYOS_TRANSACTION_ORDER_INCREMENT_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "COMPANY_PAYOS_TRANSACTION_ORDER_CODE": true,
+            "COMPANY_PAYOS_TRANSACTION_PAYMENT_LINK_ID": true,
+            "COMPANY_PAYOS_TRANSACTION_ORDER_ID_SALES_ORDER_ENTITY_ID": true
+        }
+    }
+}

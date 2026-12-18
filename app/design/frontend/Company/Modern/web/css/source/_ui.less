@@ -1,0 +1,494 @@
+//
+//  UI polish: container full-width, typography scale, button system, filter hierarchy
+//  Import CUỐI CÙNG để thắng style mặc định của Luma.
+//  _____________________________________________
+
+//
+// 1. Container — thẳng hàng với header (1440) thay vì 1280 của Luma
+//  ---------------------------------------------
+
+body .page-main {
+    box-sizing: border-box;
+    max-width: 1440px;
+    padding-right: @hw-gutter;
+    padding-left: @hw-gutter;
+}
+
+@media (max-width: @hw-bp-lg) {
+    body .page-main {
+        padding-right: @hw-s5;
+        padding-left: @hw-s5;
+    }
+}
+
+@media (max-width: @hw-bp-md) {
+    body .page-main {
+        padding-right: @hw-s4;
+        padding-left: @hw-s4;
+    }
+}
+
+// 4 cột sản phẩm khi màn hình rộng (grid hiện tại là 3 cột cố định)
+.products.wrapper.grid .products.list.items,
+.products-grid .products.list.items {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+//
+// 2. Typography
+//  ---------------------------------------------
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1 {
+    font-size: 42px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: 33px;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+}
+
+h3 {
+    font-size: 22px;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+}
+
+h4 {
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+p {
+    line-height: 1.7;
+}
+
+.page-title,
+.page-title span {
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+
+// Card sản phẩm: tên/giá đọc rõ hơn Luma (14px/400)
+.product-item-name,
+.product.name a,
+.product-item .product-item-link {
+    color: @hw-charcoal;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+
+.product-item-name a:hover {
+    color: @hw-coral-dark;
+}
+
+.price,
+.price-box .price {
+    color: @hw-charcoal;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.price-label,
+.price-box .price-label,
+.product-item .price-label {
+    color: @hw-text-2;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.toolbar-amount,
+.toolbar .toolbar-label,
+.pages .pages-counter,
+.rating-summary .rating-result,
+.product-reviews-summary .reviews-actions a {
+    color: @hw-text-2;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+}
+
+//
+// 3. Button system — mọi nút Luma nhận style của theme
+//  ---------------------------------------------
+
+button,
+.action.primary,
+.action-primary,
+.action.tocart,
+.action.update,
+.action.apply,
+.action.checkout,
+.action.submit,
+.cart.table-wrapper .action,
+.abs-toggle + .actions-toolbar .action.primary {
+    display: inline-block;
+    padding: 13px 26px;
+    border: 0;
+    border-radius: @hw-radius;
+    background: @hw-charcoal;
+    color: @hw-white;
+    font-family: @hw-font-sans;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+    box-shadow: none;
+    cursor: pointer;
+    transition: background @hw-transition, color @hw-transition;
+}
+
+button:hover,
+.action.primary:hover,
+.action-primary:hover,
+.action.tocart:hover,
+.action.update:hover,
+.action.apply:hover,
+.action.checkout:hover,
+.action.submit:hover {
+    background: @hw-coral-dark;
+    color: @hw-white;
+}
+
+button:focus,
+.action.primary:focus {
+    box-shadow: 0 0 0 3px fade(@hw-coral, 40%);
+    outline: none;
+}
+
+// Link-style action (Clear All, link buttons, wishlist/compare)
+.action.secondary,
+.action.clear,
+.action.link,
+.action.view,
+.action.edit,
+.action.towishlist,
+.action.tocompare,
+.product-item .action.towishlist,
+.product-item .action.tocompare {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: @hw-text-2;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-decoration: underline;
+    text-transform: none;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.action.secondary:hover,
+.action.clear:hover,
+.action.view:hover,
+.action.edit:hover,
+.action.towishlist:hover,
+.action.tocompare:hover {
+    background: none;
+    color: @hw-coral-dark;
+}
+
+// Toolbar: grid/list, sorter
+body .modes-mode {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin: 0 6px 0 0;
+    padding: 0;
+    border: 1px solid @hw-line;
+    border-radius: @hw-radius;
+    background: @hw-white;
+    color: @hw-text-2;
+    font-size: 0;
+    transition: all @hw-transition;
+}
+
+.modes-mode::before {
+    color: inherit;
+    font-size: 14px;
+    line-height: 1;
+}
+
+body .modes-mode:hover {
+    border-color: @hw-charcoal;
+    color: @hw-charcoal;
+}
+
+body .modes-mode.active {
+    border-color: @hw-charcoal;
+    background: @hw-charcoal;
+    color: @hw-white;
+}
+
+body .sorter-action {
+    color: @hw-text-2;
+}
+
+body .sorter-action:hover {
+    color: @hw-charcoal;
+}
+
+body .toolbar-sorter .sorter-options,
+body .limiter-options {
+    background-color: @hw-white;
+    color: @hw-charcoal;
+    font-size: 12.5px;
+}
+
+//
+// 4. Filter hierarchy: "Now Shopping By" và "Shopping Options" tách bạch
+//  ---------------------------------------------
+
+.block.filter {
+
+    // --- Now Shopping By: card chip ---
+    .filter-current {
+        margin: 0 0 @hw-s5;
+        padding: @hw-s3 @hw-s4;
+        border-radius: @hw-radius;
+        background: @hw-soft;
+    }
+
+    .filter-current-subtitle {
+        display: block;
+        margin: 0 0 @hw-s2;
+        color: @hw-text-2;
+        font-family: @hw-font-sans;
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .filter-current .items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .filter-current .item {
+        position: relative;
+        display: inline-flex;
+        gap: 6px;
+        align-items: baseline;
+        margin: 0;
+        padding: 5px 26px 5px 11px;
+        border: 1px solid @hw-line;
+        border-radius: 999px;
+        background: @hw-white;
+        color: @hw-charcoal;
+        font-size: 12.5px;
+        line-height: 1.4;
+    }
+
+    .filter-current .item::before {
+        display: none;
+    }
+
+    .filter-current .filter-label {
+        color: @hw-text-2;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    .filter-current .action.remove {
+        position: absolute;
+        top: 50%;
+        right: 7px;
+        left: auto;
+        width: 16px;
+        height: 16px;
+        margin-top: -8px;
+        overflow: hidden;
+        border: 0;
+        background: none;
+        color: @hw-text-2;
+        font-size: 0;
+        text-indent: -9999px;
+
+        &::before {
+            display: block;
+            width: 16px;
+            height: 16px;
+            color: @hw-text-2;
+            font-family: @hw-font-sans;
+            font-size: 14px;
+            line-height: 16px;
+            text-align: center;
+            text-indent: 0;
+            content: '×';
+        }
+
+        &:hover::before {
+            color: @hw-coral-dark;
+        }
+    }
+
+    .block-actions {
+        margin: 0 0 @hw-s4;
+        text-align: right;
+    }
+
+    .block-actions .action.clear,
+    .filter-actions .action.clear {
+        color: @hw-text-2;
+        font-size: 11.5px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        text-decoration: underline;
+    }
+
+    // --- Shopping Options: tiêu đề tách khỏi "Now Shopping By" ---
+    .filter-subtitle {
+        display: block;
+        margin: @hw-s4 0 0;
+        padding: 0 0 @hw-s2;
+        border-bottom: 1px solid @hw-charcoal;
+        color: @hw-charcoal;
+        font-family: @hw-font-sans;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .filter-options {
+        margin: @hw-s2 0 0;
+    }
+}
+
+//
+// 5. Swatch trên card sản phẩm — tròn, đồng bộ với filter
+//  ---------------------------------------------
+
+body .product-item .swatch-attribute-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 0;
+}
+
+body .product-item .swatch-option {
+    box-sizing: border-box;
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px;
+    margin: 0;
+    border: 1px solid @hw-line;
+    border-radius: 50%;
+    transition: box-shadow @hw-transition;
+}
+
+body .product-item .swatch-option.selected {
+    box-shadow: 0 0 0 2px @hw-white, 0 0 0 3px @hw-coral-dark;
+}
+
+body .product-item .swatch-option:hover {
+    box-shadow: 0 0 0 2px @hw-white, 0 0 0 3px @hw-charcoal;
+}
+
+// Trang 1 column (cart, checkout, CMS): cùng gutter với category để không bị lệch mép
+body.checkout-cart-index .page-main,
+body.checkout-index-index .page-main {
+    padding-right: @hw-gutter;
+    padding-left: @hw-gutter;
+}
+
+@media (max-width: @hw-bp-md) {
+    body.checkout-cart-index .page-main,
+    body.checkout-index-index .page-main {
+        padding-right: @hw-s4;
+        padding-left: @hw-s4;
+    }
+}
+
+//
+// 6. PDP: nút Add to Cart, giá, swatch
+//  ---------------------------------------------
+
+body #product-addtocart-button,
+body .product-info-main .action.primary {
+    width: auto;
+    min-width: 220px;
+    height: auto;
+    padding: 14px 32px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+}
+
+body .product-info-main .product-info-price .price-box .price-container .price,
+body .product-info-main .product-info-price .price,
+body .product-info-main .price-box .price {
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+
+body .product-info-main .swatch-attribute-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+body .product-info-main .swatch-option {
+    box-sizing: border-box;
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid @hw-line;
+    border-radius: 50%;
+}
+
+body .product-info-main .swatch-option.selected {
+    box-shadow: 0 0 0 2px @hw-white, 0 0 0 3px @hw-coral-dark;
+}
+
+body .product-reviews-summary .reviews-actions .action.add,
+body .product-info-main .reviews-actions .action.add {
+    padding: 0;
+    background: none;
+    color: @hw-text-2;
+    font-size: 12.5px;
+    letter-spacing: 0;
+    text-decoration: underline;
+    text-transform: none;
+}
+
+body .product-reviews-summary .reviews-actions .action.add:hover {
+    background: none;
+    color: @hw-coral-dark;
+}

@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="installation_booking" translate="label" sortOrder="120"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Installation Booking</label>
+            <tab>sales</tab>
+            <resource>Company_InstallationBooking::booking_manage</resource>
+            <group id="general" translate="label" sortOrder="10"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Booking</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="require_install_option" translate="label comment" type="select" sortOrder="15"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Require Installation Product Option</label>
+                    <comment>No (recommended): every order can request installation at checkout. Yes: only carts containing the INSTALL product custom option. Note: Magento does not pass configurable parent custom options to the child item, so use "No" for configurable products.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="time_slots" translate="label comment" type="textarea" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Time Slots</label>
+                    <comment>One slot per line, e.g. 08:00-10:00</comment>
+                </field>
+                <field id="min_advance_days" translate="label comment" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Minimum Advance Days</label>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="working_days" translate="label comment" type="multiselect" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Working Days</label>
+                    <source_model>Company\InstallationBooking\Model\Source\WorkingDays</source_model>
+                </field>
+                <field id="holidays" translate="label comment" type="textarea" sortOrder="50"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Holidays</label>
+                    <comment>One date per line (YYYY-MM-DD)</comment>
+                </field>
+                <field id="install_option_sku" translate="label comment" type="text" sortOrder="60"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Installation Option SKU</label>
+                    <comment>SKU of the product custom option that marks installation service</comment>
+                </field>
+                <field id="email_template" translate="label comment" type="text" sortOrder="70"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Email Template</label>
+                    <comment>System email template code (default: installation_booking_email_booking_update)</comment>
+                </field>
+                <field id="email_identity" translate="label" type="select" sortOrder="80"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Email Sender Identity</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

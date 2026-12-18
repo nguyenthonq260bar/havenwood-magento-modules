@@ -1,0 +1,16 @@
+<?php
+/**
+ * Nút đăng xuất trong header (chỉ hiện khi khách đã đăng nhập).
+ *
+ * @var \Magento\Customer\Block\Account\AuthorizationLink $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+if (!$block->isLoggedIn()) {
+    return;
+}
+?>
+<a class="hw-logout"
+   href="<?= $escaper->escapeUrl($block->getUrl('customer/account/logout')) ?>"
+   aria-label="<?= $escaper->escapeHtmlAttr(__('Sign out')) ?>">
+    <span><?= $escaper->escapeHtml(__('Sign out')) ?></span>
+</a>

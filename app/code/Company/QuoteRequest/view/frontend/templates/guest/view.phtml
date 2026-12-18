@@ -1,0 +1,186 @@
+<?php
+/**
+ * Customer/guest quote request view.
+ *
+ * @var \Company\QuoteRequest\Block\Guest\View $block
+ */
+$request = $block->getQuoteRequest();
+?>
+<div class="qr-block">
+<?php if (!$request): ?>
+    <div class="message error">
+        <span><?= $block->escapeHtml($block->getErrorMessage() ?: __('This access link is invalid or has expired.')) ?></span>
+    </div>
+<?php else: ?>
+    <h2 class="qr-title">
+        <?= $block->escapeHtml(__('Quote request %1', (string)$request->getData('request_number'))) ?>
+    </h2>
+
+    <table class="qr-table">
+        <tbody>
+            <tr>
+                <th><?= $block->escapeHtml(__('Status')) ?></th>
+                <td class="qr-status"><?= $block->escapeHtml($request->getStatusLabel()) ?></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Submitted')) ?></th>
+                <td><?= $block->escapeHtml((string)$request->getData('created_at')) ?></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('Contact')) ?></th>
+                <td><?= $block->escapeHtml((string)$request->getData('customer_name')) ?></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <?php $items = $block->getItems(); ?>
+    <h3><?= $block->escapeHtml(__('Requested products')) ?></h3>
+    <table class="qr-table">
+        <thead>
+            <tr>
+                <th><?= $block->escapeHtml(__('Product')) ?></th>
+                <th><?= $block->escapeHtml(__('Dimensions')) ?></th>
+                <th><?= $block->escapeHtml(__('Material / Color')) ?></th>
+                <th><?= $block->escapeHtml(__('Qty')) ?></th>
+            </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($items as $item): ?>
+            <tr>
+                <td>
+                    <strong><?= $block->escapeHtml((string)$item->getData('product_name')) ?></strong>
+                    <?php if ((string)$item->getData('description') !== ''): ?>
+                        <div class="qr-note"><?= $block->escapeHtml((string)$item->getData('description')) ?></div>
+                    <?php endif; ?>
+                    <?php $revised = $item->getRevisedSpec(); ?>
+                    <?php if ($revised !== []): ?>
+                        <div class="qr-note">
+                            <em><?= $block->escapeHtml(__('Revised specification')) ?>:</em>
+                            <?= $block->escapeHtml((string)json_encode($revised, JSON_UNESCAPED_UNICODE)) ?>
+                        </div>
+                    <?php endif; ?>
+                </td>
+                <td><?= $block->escapeHtml($block->formatDimensions($item)) ?></td>
+                <td>
+                    <?= $block->escapeHtml(trim((string)$item->getData('material') . ' / ' . (string)$item->getData('color'), ' /')) ?>
+                </td>
+                <td><?= (float)$item->getData('qty') ?></td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <?php $attachments = $block->getAttachments(); ?>
+    <?php if ($attachments !== []): ?>
+        <h3><?= $block->escapeHtml(__('Attachments')) ?></h3>
+        <ul class="qr-attachments">
+            <?php foreach ($attachments as $attachment): ?>
+                <li>
+                    <a href="<?= $block->escapeUrl($block->getActionUrl('quoterequest/guest/attachment', ['id' => (int)$attachment->getId()])) ?>">
+                        <?= $block->escapeHtml((string)$attachment->getData('original_name')) ?>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+
+    <?php $quotation = $block->getCurrentQuotation(); ?>
+    <?php if ($quotation): ?>
+        <div class="qr-quotation">
+            <h3>
+                <?= $block->escapeHtml(__('Quotation %1', (string)$quotation->getData('quotation_number'))) ?>
+                <small><?= $block->escapeHtml(__('version %1', (int)$quotation->getData('version'))) ?></small>
+            </h3>
+            <table class="qr-table">
+                <thead>
+                    <tr>
+                        <th><?= $block->escapeHtml(__('Item')) ?></th>
+                        <th><?= $block->escapeHtml(__('Qty')) ?></th>
+                        <th><?= $block->escapeHtml(__('Unit price')) ?></th>
+                        <th><?= $block->escapeHtml(__('Total')) ?></th>
+                    </tr>
+                </thead>
+                <tbody>
+                <?php foreach ($block->getQuotationItems($quotation) as $line): ?>
+                    <tr>
+                        <td><?= $block->escapeHtml((string)$line->getData('name')) ?></td>
+                        <td><?= (float)$line->getData('qty') ?></td>
+                        <td><?= $block->escapeHtml($block->formatMoney($line->getData('unit_price'))) ?></td>
+                        <td><?= $block->escapeHtml($block->formatMoney($line->getData('row_total'))) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+
+            <table class="qr-totals">
+                <tr>
+                    <td><?= $block->escapeHtml(__('Subtotal')) ?></td>
+                    <td><?= $block->escapeHtml($block->formatMoney($quotation->getData('subtotal'))) ?></td>
+                </tr>
+                <tr>
+                    <td><?= $block->escapeHtml(__('Discount')) ?></td>
+                    <td>-<?= $block->escapeHtml($block->formatMoney($quotation->getData('discount_amount'))) ?></td>
+                </tr>
+                <tr>
+                    <td><?= $block->escapeHtml(__('Tax')) ?></td>
+                    <td><?= $block->escapeHtml($block->formatMoney($quotation->getData('tax_amount'))) ?></td>
+                </tr>
+                <tr>
+                    <td><?= $block->escapeHtml(__('Shipping')) ?></td>
+                    <td><?= $block->escapeHtml($block->formatMoney($quotation->getData('shipping_fee'))) ?></td>
+                </tr>
+                <tr>
+                    <td><?= $block->escapeHtml(__('Installation')) ?></td>
+                    <td><?= $block->escapeHtml($block->formatMoney($quotation->getData('installation_fee'))) ?></td>
+                </tr>
+                <tr class="qr-grand">
+                    <td><?= $block->escapeHtml(__('Grand total')) ?></td>
+                    <td><?= $block->escapeHtml($block->formatMoney($quotation->getData('grand_total'))) ?></td>
+                </tr>
+            </table>
+
+            <p>
+                <?= $block->escapeHtml(__('Valid until: %1', (string)$quotation->getData('valid_until'))) ?>
+            </p>
+            <?php if ((string)$quotation->getData('payment_terms') !== ''): ?>
+                <p><strong><?= $block->escapeHtml(__('Payment terms')) ?>:</strong>
+                    <?= $block->escapeHtml((string)$quotation->getData('payment_terms')) ?></p>
+            <?php endif; ?>
+
+            <div class="qr-actions">
+                <a class="action secondary"
+                   href="<?= $block->escapeUrl($block->getActionUrl('quoterequest/guest/quotation')) ?>">
+                    <span><?= $block->escapeHtml(__('View / print quotation')) ?></span>
+                </a>
+            </div>
+
+            <?php if ((string)$quotation->getData('status') === \Company\QuoteRequest\Model\Quotation::STATUS_SENT): ?>
+                <form class="qr-actions" method="post"
+                      action="<?= $block->escapeUrl($block->getActionUrl('quoterequest/guest/accept')) ?>">
+                    <?= $block->getBlockHtml('formkey') ?>
+                    <input type="hidden" name="quotation_id" value="<?= (int)$quotation->getId() ?>"/>
+                    <label class="qr-confirm">
+                        <input type="checkbox" name="confirm" value="1" required="required"/>
+                        <?= $block->escapeHtml(__('I confirm that I accept this quotation and its terms.')) ?>
+                    </label>
+                    <button type="submit" class="action primary">
+                        <span><?= $block->escapeHtml(__('Accept quotation')) ?></span>
+                    </button>
+                </form>
+                <form class="qr-actions" method="post"
+                      action="<?= $block->escapeUrl($block->getActionUrl('quoterequest/guest/reject')) ?>">
+                    <?= $block->getBlockHtml('formkey') ?>
+                    <input type="hidden" name="quotation_id" value="<?= (int)$quotation->getId() ?>"/>
+                    <button type="submit" class="action secondary">
+                        <span><?= $block->escapeHtml(__('Request changes / decline')) ?></span>
+                    </button>
+                </form>
+            <?php endif; ?>
+        </div>
+    <?php else: ?>
+        <div class="message notice">
+            <span><?= $block->escapeHtml(__('We are preparing your quotation. You will receive an email when it is ready.')) ?></span>
+        </div>
+    <?php endif; ?>
+<?php endif; ?>
+</div>

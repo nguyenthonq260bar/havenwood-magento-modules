@@ -1,0 +1,34 @@
+<?php
+/**
+ * Trang trạng thái thanh toán payOS (read-only, không xác nhận thanh toán).
+ *
+ * @var \Company\PayOS\Block\Checkout\ReturnInfo $block
+ */
+?>
+<div class="payos-return">
+    <h2 class="payos-return__title"><?= $block->escapeHtml(__('payOS payment result')) ?></h2>
+
+    <?php if ($block->getOrderIncrementId() !== ''): ?>
+        <p class="payos-return__order">
+            <?= $block->escapeHtml(__('Order number: %1', $block->getOrderIncrementId())) ?>
+        </p>
+        <p class="payos-return__amount">
+            <?= $block->escapeHtml(__('Total: %1', $block->getFormattedTotal())) ?>
+        </p>
+    <?php endif; ?>
+
+    <p class="payos-return__message">
+        <?= $block->escapeHtml($block->getStatusMessage()) ?>
+    </p>
+
+    <div class="payos-return__actions">
+        <?php if ($block->canRetry() && $block->getRetryUrl() !== ''): ?>
+            <a class="action primary" href="<?= $block->escapeUrl($block->getRetryUrl()) ?>">
+                <?= $block->escapeHtml(__('Pay again with payOS')) ?>
+            </a>
+        <?php endif; ?>
+        <a class="action secondary" href="<?= $block->escapeUrl($block->getContinueUrl()) ?>">
+            <?= $block->escapeHtml(__('Continue shopping')) ?>
+        </a>
+    </div>
+</div>
