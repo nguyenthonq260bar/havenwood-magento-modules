@@ -366,4 +366,7 @@ unrelated to the module code; this package neither provides nor requires any of 
 | | |
 |---|---|
 | Storefront | https://havenwood.click/ |
-| Admin | https://havenwood.click/admin/ — `admin` / `Admin123!` |
+| Admin panel | https://havenwood.click/admin/ |
+
+Review access to the admin panel is provided separately by the project owner. No credentials are
+stored in this repository.
