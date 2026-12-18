@@ -91,8 +91,6 @@ be valid.
 
 | Area | Setting | Used by |
 |---|---|---|
-| Tax | VAT 10% for retail, 5% for wholesale group | Checkout totals, quotations |
-| Delivery | Table rates by postcode and weight, free delivery above $200 | Checkout shipping step, booking fulfilment |
-| Promotion | Coupon `FURN10`, 10% for carts above $500 | Cart, quotation conversion |
-| Currency | USD base with `vnd_rate` for payOS | PayOS amount conversion |
-| Contacts | Store name, phone, address, support and sales email identities | Footer, quotation document, emails |
+| Currency | Base currency plus `vnd_rate` for payOS | PayOS amount conversion |
+| Email identities | `sales` and `general` sender addresses are valid | Booking and quotation emails |
+| Contacts | Store name, phone, address | Footer, quotation document |

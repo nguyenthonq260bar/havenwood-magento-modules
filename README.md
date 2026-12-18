@@ -323,18 +323,20 @@ every native Magento feature working.
 
 ---
 
-# 8. Store configuration used for the demo
+# 8. Store settings the modules depend on
 
-- Tax — VAT 10% for retail customers, 5% for the wholesale group (`Stores → Taxes`).
-- Delivery — table rates by postcode and weight (Furniture Delivery), free delivery from $200.
-- Promotion — coupon `FURN10`, 10% off for carts above $500 (`Marketing → Promotions → Cart Price Rules`).
-- Payment — cash on delivery, payOS, PayPal sandbox, credit card.
-- Currency — USD base, prices displayed excluding tax.
+The modules do not ship store configuration, they read it. Three settings matter when the package is
+installed elsewhere:
 
-Configuration details for tax, delivery and promotions sit next to the module settings in
-[`docs/03-module-setup.md`](docs/03-module-setup.md).
+- **Base currency** — payOS receives the amount in VND, converted with
+  `payment/payos/vnd_rate`; the demo runs on USD with a rate of 25 000.
+- **Email identities** — installation booking and quotations send through `sales`
+  (*Stores → Configuration → General → Store Email Addresses*), so that identity must be valid.
+- **Payment method for converted quotations** — `checkmo` by default
+  (`quote_request/order/payment_method`); any enabled offline method works.
 
----
+Tax classes, delivery rates, promotions and customer groups are ordinary Magento configuration,
+unrelated to the module code; this package neither provides nor requires any of them.
 
 # 9. Documentation for a new installation
 
@@ -365,5 +367,3 @@ Configuration details for tax, delivery and promotions sit next to the module se
 |---|---|
 | Storefront | https://havenwood.click/ |
 | Admin | https://havenwood.click/admin/ — `admin` / `Admin123!` |
-| Wholesale customer | `wholesale01@havenwood.test` / `Wholesale123!` (5% VAT) |
-| Coupon | `FURN10` — 10% off for carts of $500 or more |
