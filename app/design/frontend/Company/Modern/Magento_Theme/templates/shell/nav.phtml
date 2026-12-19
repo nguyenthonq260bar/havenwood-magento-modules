@@ -7,11 +7,13 @@
 $tree = $block->getNavTree();
 $panelId = 'hw-nav-panel';
 ?>
-<div class="hw-nav">
+<div class="hw-nav" data-mage-init='{"js/nav-drawer":{}}'>
     <input type="checkbox"
            id="hw-nav-toggle"
            class="hw-nav__toggle"
            aria-controls="<?= $block->escapeHtmlAttr($panelId) ?>"/>
+
+    <label class="hw-nav__overlay" for="hw-nav-toggle" aria-hidden="true"></label>
 
     <label class="hw-nav__trigger" for="hw-nav-toggle">
         <span><?= $block->escapeHtml(__('Shop')) ?></span>
@@ -29,6 +31,11 @@ $panelId = 'hw-nav-panel';
     </ul>
 
     <div class="hw-nav__panel" id="<?= $block->escapeHtmlAttr($panelId) ?>">
+        <label class="hw-nav__close" for="hw-nav-toggle">
+            <span aria-hidden="true">&times;</span>
+            <span class="hw-nav__close-text"><?= $block->escapeHtml(__('Close')) ?></span>
+        </label>
+
         <div class="hw-nav__cols">
             <?php foreach ($tree as $group): ?>
                 <?php if (empty($group['children'])) {

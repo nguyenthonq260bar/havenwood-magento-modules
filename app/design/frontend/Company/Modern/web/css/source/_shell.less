@@ -1116,6 +1116,12 @@ small.bugs {
     color: @hw-coral-dark;
 }
 
+/* Chỉ dùng cho drawer ở màn hẹp */
+.hw-nav__overlay,
+.hw-nav__close {
+    display: none;
+}
+
 @media (max-width: @hw-bp-lg) {
     .hw-nav {
         flex-wrap: wrap;
@@ -1139,23 +1145,87 @@ small.bugs {
         display: none;
     }
 
-    .hw-nav__panel {
-        position: static;
-        order: 3;
+    /* ≤1024px: panel thành drawer trượt từ trái, không đẩy nội dung trang xuống */
+    .hw-nav__overlay {
+        position: fixed;
+        z-index: 1002;
+        top: 0;
+        right: 0;
+        bottom: 0;
         left: 0;
-        flex: 1 1 100%;
-        width: 100%;
-        max-width: none;
-        margin-top: @hw-s3;
-        transform: none;
-        padding: @hw-s5;
-        border: 1px solid @hw-line;
-        box-shadow: none;
+        display: none;
+        background: rgba(35, 40, 46, .45);
+    }
+
+    .hw-nav__toggle:checked ~ .hw-nav__overlay {
+        display: block;
+    }
+
+    .hw-nav__panel {
+        position: fixed;
+        z-index: 1003;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        display: block;
+        order: 0;
+        visibility: hidden;
+        flex: none;
+        width: 86vw;
+        max-width: 360px;
+        height: 100vh;
+        margin: 0;
+        box-sizing: border-box;
+        padding: @hw-s6 @hw-s5 @hw-s8;
+        transform: translateX(-100%);
+        border: 0;
+        border-right: 1px solid @hw-line;
+        box-shadow: 12px 0 40px rgba(35, 40, 46, .16);
+        overflow-y: auto;
+        transition: transform .28s ease, visibility .28s;
+    }
+
+    .hw-nav__toggle:checked ~ .hw-nav__panel {
+        visibility: visible;
+        transform: translateX(0);
+    }
+
+    .hw-nav__panel::before {
+        display: none;
+    }
+
+    .hw-nav__close {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0 0 @hw-s5;
+        padding-bottom: @hw-s4;
+        border-bottom: 1px solid @hw-line;
+        color: @hw-text-2;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        cursor: pointer;
+    }
+
+    .hw-nav__close span[aria-hidden] {
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    body.hw-nav-open {
+        overflow: hidden;
     }
 
     .hw-nav__cols {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr;
         gap: @hw-s5;
+    }
+
+    .hw-nav__col-list a {
+        padding: 8px 0;
+        font-size: 14.5px;
     }
 }
 
