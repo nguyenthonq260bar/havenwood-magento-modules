@@ -540,6 +540,39 @@ small.bugs {
 //  Responsive
 //  ---------------------------------------------
 
+@media (max-width: @hw-bp-sm) {
+    .hw-header__inner {
+        gap: 8px;
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .hw-header__actions {
+        gap: 8px;
+    }
+
+    .hw-header__actions .hw-icon-link svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .hw-brand__img {
+        height: 28px;
+    }
+
+    .hw-logout {
+        font-size: 8.5px;
+        letter-spacing: .04em;
+    }
+
+    .minicart-wrapper .action.showcart .counter.qty {
+        min-width: 14px;
+        height: 14px;
+        font-size: 9px;
+        line-height: 14px;
+    }
+}
+
 @media (max-width: @hw-bp-lg) {
     .hw-header__inner {
         grid-template-columns: auto 1fr;
@@ -593,8 +626,12 @@ small.bugs {
 
     .hw-header__actions {
         flex: 0 0 auto;
-        gap: @hw-s3;
+        gap: 10px;
         margin-left: auto;
+    }
+
+    .hw-header__nav {
+        min-width: 88px;
     }
 
     // Thanh nav thành 1 hàng cuộn ngang, không xuống dòng
@@ -1217,4 +1254,15 @@ small.bugs {
 
 .sidebar-additional {
     display: none;
+}
+
+// Màn rất nhỏ: chỉ giữ nút SHOP, ẩn các link để không bị cắt cụt
+@media (max-width: 400px) {
+    .hw-header__nav .hw-nav__list {
+        display: none;
+    }
+
+    .hw-header__nav {
+        min-width: 72px;
+    }
 }

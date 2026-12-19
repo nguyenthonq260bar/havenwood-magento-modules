@@ -937,3 +937,47 @@
         width: 100% !important;
     }
 }
+
+//
+//  Mobile: account navigation phải nằm dưới header, không absolute -21px như Luma
+//  ---------------------------------------------
+
+@media (max-width: @hw-bp-md) {
+    // Account pages: đưa menu tài khoản lên trên nội dung thay vì absolute -21px
+    .account .columns,
+    .customer-account-index .columns {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .account .columns > .sidebar-main,
+    .customer-account-index .columns > .sidebar-main {
+        order: 1 !important;
+        width: 100%;
+        float: none;
+    }
+
+    .account .columns > .column.main,
+    .customer-account-index .columns > .column.main {
+        order: 2 !important;
+        width: 100%;
+        float: none;
+    }
+
+    body .block-collapsible-nav {
+        position: static;
+        top: auto;
+        right: auto;
+        left: auto;
+        margin: 0 0 @hw-s4;
+        z-index: auto;
+    }
+
+    body .block-collapsible-nav .content {
+        display: none;
+    }
+
+    body .block-collapsible-nav.active .content {
+        display: block;
+    }
+}
